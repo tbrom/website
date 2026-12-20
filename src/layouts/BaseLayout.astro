@@ -1,0 +1,96 @@
+---
+import "../styles/global.css";
+import ThemeToggle from "../components/ThemeToggle.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  activeNav?: "overview" | "unbox";
+  ogImage?: string;
+}
+
+const {
+  title,
+  description,
+  activeNav,
+  ogImage = "/og-image.png",
+} = Astro.props;
+
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? "https://tylorbrom.com").toString();
+const ogImageUrl = new URL(ogImage, Astro.site ?? "https://tylorbrom.com").toString();
+---
+
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageUrl} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <script is:inline>
+      (() => {
+        let theme = "dark";
+        try {
+          if (localStorage.getItem("theme") === "light") {
+            theme = "light";
+          }
+        } catch {}
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container">
+        <div class="topbar">
+          <a class="brand" href="/">
+            <span class="brand-mark" aria-hidden="true"></span>
+            <span>Tylor Brom</span>
+          </a>
+          <nav class="nav" aria-label="Primary">
+            <a class:list={["nav-link", activeNav === "overview" && "active"]} href="/">
+              OVERVIEW
+            </a>
+            <a class:list={["nav-link", activeNav === "unbox" && "active"]} href="/unbox">
+              UNBOX
+            </a>
+            <a class="nav-link" href="/#experience">EXPERIENCE</a>
+            <a class="nav-link" href="/#code">CODE</a>
+            <ThemeToggle />
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" class="site-main">
+      <div class="container">
+        <slot />
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-inner">
+          <span>Tylor Brom · St. Louis, MO</span>
+          <span>B.S. Information Science &amp; Technology (HCI/UX &amp; Business) · Missouri S&amp;T</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
