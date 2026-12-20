@@ -10,10 +10,10 @@ export const unboxSummary = {
   kicker: "RECENT BUILD · 2026",
   name: "Unbox",
   shortDescription:
-    "Native iOS & macOS package tracker organized around what you bought—pulling orders from Gmail and stitching carrier handoffs into one timeline.",
+    "Native package tracker across iPhone, iPad, Mac, and Apple Watch—pulling orders from Gmail and stitching carrier handoffs into one timeline.",
   ctaLabel: "Read case study & demo →",
   href: "/unbox/",
-  platforms: "iOS · macOS · Widgets & Live Activities",
+  platforms: "iOS · iPadOS · macOS · watchOS",
   backend: "TypeScript / Hono · Cloud Run · Firestore",
   contract: "OpenAPI 3.1 → swift-openapi-generator",
   status: "Private personal app",

@@ -1,0 +1,255 @@
+---
+---
+
+<figure class="arch-figure">
+  <div class="arch-scroll">
+    <svg
+      class="arch-svg"
+      viewBox="0 0 880 410"
+      role="img"
+      aria-labelledby="arch-title arch-desc"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <title id="arch-title">Unbox system architecture</title>
+      <desc id="arch-desc">
+        System diagram showing Apple surfaces (iOS, iPadOS, macOS app, Widgets and Live Activities, and Apple Watch with Complications) communicating over OpenAPI 3.1 REST with a Google Cloud Run Hono API and Cloud Firestore, connected to Gmail API, Vertex AI Gemini, Ship24 webhooks, and Apple Push Notification Service.
+      </desc>
+
+      <defs>
+        <marker
+          id="arrow-muted"
+          viewBox="0 0 10 10"
+          refX="8"
+          refY="5"
+          markerWidth="6"
+          markerHeight="6"
+          orient="auto-start-reverse"
+        >
+          <path d="M 1 2 L 8 5 L 1 8 z" fill="var(--text-muted)" />
+        </marker>
+        <marker
+          id="arrow-accent"
+          viewBox="0 0 10 10"
+          refX="8"
+          refY="5"
+          markerWidth="6"
+          markerHeight="6"
+          orient="auto-start-reverse"
+        >
+          <path d="M 1 2 L 8 5 L 1 8 z" fill="var(--accent)" />
+        </marker>
+      </defs>
+
+      <!-- Group 1: Apple Surfaces -->
+      <rect x="14" y="14" width="252" height="346" rx="10" class="group-box" />
+      <text x="30" y="38" class="group-label">APPLE SURFACES</text>
+
+      <!-- Local IPC bus inside Apple Surfaces -->
+      <path d="M 32 90 L 32 308" class="wire-muted" />
+      <path d="M 32 90 L 44 90" class="wire-muted" />
+      <path d="M 32 199 L 44 199" class="wire-muted" marker-end="url(#arrow-muted)" />
+      <path d="M 32 308 L 44 308" class="wire-muted" marker-end="url(#arrow-muted)" />
+
+      <!-- Box: Main App -->
+      <rect x="46" y="56" width="206" height="68" rx="8" class="node-box node-primary" />
+      <text x="60" y="84" class="node-title">iOS, iPadOS &amp; macOS App</text>
+      <text x="60" y="105" class="node-sub">SwiftUI · SwiftData · Menu Bar</text>
+
+      <!-- Box: Widgets -->
+      <rect x="46" y="165" width="206" height="68" rx="8" class="node-box" />
+      <text x="60" y="193" class="node-title">Widgets &amp; Live Activities</text>
+      <text x="60" y="214" class="node-sub">App Group · Shared Keychain</text>
+
+      <!-- Box: Watch -->
+      <rect x="46" y="274" width="206" height="68" rx="8" class="node-box" />
+      <text x="60" y="302" class="node-title">Apple Watch &amp; Complications</text>
+      <text x="60" y="323" class="node-sub">WatchConnectivity · WatchShared</text>
+
+      <!-- Group 2: Google Cloud -->
+      <rect x="342" y="14" width="206" height="346" rx="10" class="group-box" />
+      <text x="358" y="38" class="group-label">GOOGLE CLOUD</text>
+
+      <!-- Box: Cloud Run API -->
+      <rect x="356" y="64" width="178" height="96" rx="8" class="node-box node-primary" />
+      <text x="370" y="94" class="node-title">Cloud Run · Hono API</text>
+      <text x="370" y="116" class="node-sub">TypeScript · Zod schemas</text>
+      <text x="370" y="135" class="node-sub accent-sub">OpenAPI 3.1 contract</text>
+
+      <!-- Cloud Run <-> Firestore -->
+      <path
+        d="M 416 164 L 416 232"
+        class="wire-muted"
+        marker-start="url(#arrow-muted)"
+        marker-end="url(#arrow-muted)"
+      />
+      <text x="426" y="202" class="wire-label">Workspace-scoped</text>
+
+      <!-- Box: Firestore -->
+      <rect x="356" y="236" width="178" height="84" rx="8" class="node-box" />
+      <text x="370" y="266" class="node-title">Cloud Firestore</text>
+      <text x="370" y="287" class="node-sub">Multi-tenant households</text>
+      <text x="370" y="305" class="node-sub">Orders · Mail · Devices</text>
+
+      <!-- Group 3: External Services -->
+      <rect x="614" y="14" width="252" height="346" rx="10" class="group-box" />
+      <text x="630" y="38" class="group-label">EXTERNAL SERVICES</text>
+
+      <!-- External Boxes -->
+      <rect x="628" y="56" width="224" height="60" rx="8" class="node-box" />
+      <text x="642" y="81" class="node-title">Gmail API (OAuth 2.0)</text>
+      <text x="642" y="101" class="node-sub">Order receipts &amp; USPS digests</text>
+
+      <rect x="628" y="130" width="224" height="60" rx="8" class="node-box" />
+      <text x="642" y="155" class="node-title">Vertex AI / Gemini</text>
+      <text x="642" y="175" class="node-sub">Structured JSON extraction</text>
+
+      <rect x="628" y="204" width="224" height="60" rx="8" class="node-box" />
+      <text x="642" y="229" class="node-title">Ship24 Webhooks</text>
+      <text x="642" y="249" class="node-sub">Multi-carrier leg stitching</text>
+
+      <rect x="628" y="278" width="224" height="60" rx="8" class="node-box" />
+      <text x="642" y="303" class="node-title">Apple Push (APNs)</text>
+      <text x="642" y="323" class="node-sub">Milestone alerts &amp; Live Activities</text>
+
+      <!-- Primary Contract Connection: App <-> Cloud Run -->
+      <path
+        d="M 256 90 L 352 90"
+        class="wire-accent"
+        marker-start="url(#arrow-accent)"
+        marker-end="url(#arrow-accent)"
+      />
+      <text x="304" y="76" text-anchor="middle" class="wire-label-accent">OpenAPI 3.1</text>
+      <text x="304" y="108" text-anchor="middle" class="wire-label">Bearer HTTPS</text>
+
+      <!-- Cloud Run -> External Services Trunk -->
+      <path d="M 534 112 L 580 112" class="wire-muted" />
+      <path d="M 580 86 L 580 308" class="wire-muted" />
+      <path d="M 580 86 L 624 86" class="wire-muted" marker-end="url(#arrow-muted)" />
+      <path d="M 580 160 L 624 160" class="wire-muted" marker-end="url(#arrow-muted)" />
+      <path
+        d="M 580 234 L 624 234"
+        class="wire-accent"
+        marker-start="url(#arrow-accent)"
+        marker-end="url(#arrow-accent)"
+      />
+      <path d="M 580 308 L 624 308" class="wire-muted" marker-end="url(#arrow-muted)" />
+
+      <!-- APNs Return Path to Apple Surfaces -->
+      <path
+        d="M 740 338 L 740 384 L 140 384 L 140 364"
+        class="wire-dashed"
+        marker-end="url(#arrow-accent)"
+      />
+      <text x="440" y="376" text-anchor="middle" class="wire-label">
+        HTTP/2 APNs push alerts &amp; Live Activity updates
+      </text>
+    </svg>
+  </div>
+  <figcaption class="arch-caption">
+    Single Cloud Run service serving six Xcode targets over a generated OpenAPI 3.1 contract, with zero-dependency WatchConnectivity snapshots for watchOS.
+  </figcaption>
+</figure>
+
+<style>
+  .arch-figure {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-card);
+    border-radius: 12px;
+    padding: 1.25rem;
+  }
+
+  .arch-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .arch-svg {
+    width: 100%;
+    min-width: 680px;
+    height: auto;
+    display: block;
+  }
+
+  .group-box {
+    fill: var(--bg-canvas);
+    stroke: var(--border-subtle);
+    stroke-width: 1;
+  }
+
+  .group-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    fill: var(--accent);
+  }
+
+  .node-box {
+    fill: var(--bg-surface);
+    stroke: var(--border-card);
+    stroke-width: 1;
+  }
+
+  .node-primary {
+    stroke: var(--border-strong);
+  }
+
+  .node-title {
+    font-family: var(--font-heading);
+    font-size: 12.5px;
+    font-weight: 600;
+    fill: var(--text-primary);
+  }
+
+  .node-sub {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    fill: var(--text-muted);
+  }
+
+  .accent-sub {
+    fill: var(--accent);
+  }
+
+  .wire-muted {
+    fill: none;
+    stroke: var(--text-muted);
+    stroke-width: 1.25;
+  }
+
+  .wire-accent {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 1.5;
+  }
+
+  .wire-dashed {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 1.25;
+    stroke-dasharray: 4 4;
+  }
+
+  .wire-label {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    fill: var(--text-muted);
+  }
+
+  .wire-label-accent {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 500;
+    fill: var(--accent);
+  }
+
+  .arch-caption {
+    margin-top: 0.9rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--border-subtle);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+</style>
