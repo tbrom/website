@@ -1,5 +1,13 @@
 ---
+import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import ExperienceLedger from "../components/ExperienceLedger.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import { profile } from "../data/profile";
+import { experience } from "../data/experience";
+import { publicProjects, unboxSummary } from "../data/projects";
+import unboxHomeDark from "../assets/unbox/home-dark.png";
+import unboxHomeLight from "../assets/unbox/home-light.png";
 ---
 
 <BaseLayout
@@ -7,5 +15,229 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   description="Software Engineer at Equifax in St. Louis. Enterprise systems architecture, practical AI workflows, and native Apple software."
   activeNav="overview"
 >
-  <p>Tylor Brom</p>
+  <section class="hero" aria-label="Introduction">
+    <div class="hero-copy">
+      <p class="eyebrow">
+        {profile.role} at {profile.company} · St. Louis
+      </p>
+      <h1 class="headline">{profile.headline}</h1>
+      <p class="bio">{profile.bio}</p>
+
+      <div class="contact-row">
+        <a class="contact-link primary-contact" href={`mailto:${profile.email}`}>
+          {profile.email}
+        </a>
+        <a
+          class="contact-link"
+          href={profile.github}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub
+        </a>
+        <a
+          class="contact-link"
+          href={profile.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          LinkedIn
+        </a>
+      </div>
+    </div>
+
+    <aside class="unbox-card" aria-label="Featured project: Unbox">
+      <div class="phone-frame">
+        <Image
+          src={unboxHomeDark}
+          alt="Unbox iOS home screen in dark mode showing item-first deliveries and Today's Mail"
+          widths={[240, 420]}
+          sizes="154px"
+          class="img-dark"
+          loading="eager"
+          decoding="async"
+        />
+        <Image
+          src={unboxHomeLight}
+          alt="Unbox iOS home screen in light mode showing item-first deliveries and Today's Mail"
+          widths={[240, 420]}
+          sizes="154px"
+          class="img-light"
+          loading="eager"
+          decoding="async"
+        />
+      </div>
+
+      <div class="unbox-copy">
+        <p class="unbox-kicker">{unboxSummary.kicker}</p>
+        <h2>{unboxSummary.name}</h2>
+        <p class="unbox-desc">{unboxSummary.shortDescription}</p>
+        <a class="unbox-cta" href={unboxSummary.href}>
+          {unboxSummary.ctaLabel}
+        </a>
+      </div>
+    </aside>
+  </section>
+
+  <section id="experience" class="section" aria-labelledby="experience-heading">
+    <div class="section-head">
+      <h2 id="experience-heading">Experience</h2>
+      <span>2014 — PRESENT</span>
+    </div>
+    <ExperienceLedger items={experience} />
+  </section>
+
+  <section id="code" class="section" aria-labelledby="code-heading">
+    <div class="section-head">
+      <h2 id="code-heading">Public Code</h2>
+      <span>GITHUB / TBROM</span>
+    </div>
+    <div class="code-grid">
+      {publicProjects.map((project) => <ProjectCard project={project} />)}
+    </div>
+  </section>
 </BaseLayout>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+    gap: 2.5rem;
+    align-items: center;
+    padding-top: 0.75rem;
+  }
+
+  .headline {
+    font-size: clamp(1.75rem, 3.2vw, 2.15rem);
+    font-weight: 500;
+    line-height: 1.18;
+    margin-top: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .bio {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    max-width: 48ch;
+    margin-bottom: 1.5rem;
+  }
+
+  .contact-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem 1.4rem;
+    padding-top: 1.05rem;
+    border-top: 1px solid var(--border-subtle);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+  }
+
+  .contact-link {
+    color: var(--text-secondary);
+    border-bottom: 1px solid var(--border-strong);
+    padding-bottom: 2px;
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .contact-link:hover {
+    color: var(--text-primary);
+    border-bottom-color: var(--accent);
+  }
+
+  .primary-contact {
+    color: var(--text-primary);
+    border-bottom-color: var(--accent);
+  }
+
+  .unbox-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-card);
+    border-radius: 12px;
+    padding: 1.25rem;
+    display: flex;
+    gap: 1.2rem;
+    align-items: center;
+  }
+
+  .phone-frame {
+    width: 150px;
+    flex-shrink: 0;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--device-border);
+    box-shadow: var(--device-shadow);
+    background: #000;
+  }
+
+  :root[data-theme="light"] .phone-frame {
+    background: #fff;
+  }
+
+  .phone-frame img {
+    width: 100%;
+    height: auto;
+  }
+
+  .unbox-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.05em;
+    color: var(--accent);
+    margin-bottom: 0.35rem;
+  }
+
+  .unbox-copy h2 {
+    font-size: 1.12rem;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+  }
+
+  .unbox-desc {
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+    line-height: 1.54;
+    margin-bottom: 0.9rem;
+  }
+
+  .unbox-cta {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--accent);
+    border-bottom: 1px solid var(--accent);
+    padding-bottom: 2px;
+    transition: opacity 0.15s ease;
+  }
+
+  .unbox-cta:hover {
+    opacity: 0.82;
+  }
+
+  .code-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  @media (max-width: 820px) {
+    .hero {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .code-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .unbox-card {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .phone-frame {
+      width: 168px;
+    }
+  }
+</style>
