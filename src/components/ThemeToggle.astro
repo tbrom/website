@@ -1,0 +1,79 @@
+---
+---
+
+<button
+  type="button"
+  class="theme-toggle"
+  data-theme-toggle
+  aria-label="Switch color theme"
+  title="Toggle light and dark theme"
+>
+  <span class="toggle-dot" aria-hidden="true"></span>
+  <span class="toggle-label" data-theme-label>LIGHT</span>
+</button>
+
+<style>
+  .theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    padding: 0.28rem 0.62rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-card);
+    background: var(--bg-surface);
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 0.69rem;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .theme-toggle:hover {
+    border-color: var(--accent);
+    color: var(--text-primary);
+  }
+
+  .toggle-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    border: 1.5px solid var(--accent);
+    background: transparent;
+    transition: background-color 0.15s ease;
+  }
+
+  :root[data-theme="light"] .toggle-dot {
+    background: var(--accent);
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const syncToggle = () => {
+      const current = document.documentElement.dataset.theme === "light" ? "light" : "dark";
+      const next = current === "light" ? "dark" : "light";
+      document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
+        const label = btn.querySelector("[data-theme-label]");
+        if (label) {
+          label.textContent = next.toUpperCase();
+        }
+        btn.setAttribute("aria-label", `Switch to ${next} theme`);
+      });
+    };
+
+    syncToggle();
+
+    document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const current = document.documentElement.dataset.theme === "light" ? "light" : "dark";
+        const next = current === "light" ? "dark" : "light";
+        document.documentElement.dataset.theme = next;
+        try {
+          localStorage.setItem("theme", next);
+        } catch {}
+        syncToggle();
+      });
+    });
+  })();
+</script>

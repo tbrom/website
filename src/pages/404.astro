@@ -1,0 +1,43 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Page not found — Tylor Brom"
+  description="The page you requested could not be found."
+>
+  <section class="not-found">
+    <p class="eyebrow">404</p>
+    <h1>Page not found.</h1>
+    <p class="copy">The path you followed doesn't exist on this site.</p>
+    <a class="back-link" href="/">← Return to overview</a>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    padding: 4.5rem 0 3rem;
+    max-width: 46ch;
+  }
+
+  .not-found h1 {
+    font-size: clamp(1.75rem, 3.2vw, 2.25rem);
+    font-weight: 500;
+    margin-top: 0.65rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .copy {
+    color: var(--text-secondary);
+    margin-bottom: 1.5rem;
+  }
+
+  .back-link {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--accent);
+    border-bottom: 1px solid var(--accent);
+    padding-bottom: 2px;
+  }
+</style>

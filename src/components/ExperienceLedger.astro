@@ -1,0 +1,115 @@
+---
+import type { ExperienceItem } from "../data/experience";
+
+interface Props {
+  items: ExperienceItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<ol class="exp-list">
+  {
+    items.map((item) => (
+      <li class:list={["exp-row", !item.summary && "exp-row-compact"]}>
+        <div class:list={["exp-date", item.current && "is-current"]}>
+          {item.period}
+        </div>
+        <div class="exp-org">
+          <strong>{item.org}</strong>
+          <span>
+            {item.role}
+            {item.context && <Fragment> · {item.context}</Fragment>}
+          </span>
+        </div>
+        {item.summary ? (
+          <p class="exp-desc">{item.summary}</p>
+        ) : (
+          item.location && <div class="exp-location">{item.location}</div>
+        )}
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .exp-list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .exp-row {
+    display: grid;
+    grid-template-columns: 126px 205px 1fr;
+    gap: 1.25rem;
+    padding: 0.95rem 0;
+    border-bottom: 1px solid var(--border-subtle);
+    align-items: baseline;
+  }
+
+  .exp-row:first-child {
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .exp-row-compact {
+    grid-template-columns: 126px 1fr auto;
+    padding: 1rem 0;
+  }
+
+  .exp-date {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .exp-date.is-current {
+    color: var(--accent);
+  }
+
+  .exp-org {
+    display: flex;
+    flex-direction: column;
+    gap: 0.12rem;
+  }
+
+  .exp-org strong {
+    font-family: var(--font-heading);
+    font-size: 0.93rem;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .exp-org span {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .exp-desc {
+    font-size: 0.89rem;
+    color: var(--text-secondary);
+    line-height: 1.58;
+  }
+
+  .exp-location {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    text-align: right;
+  }
+
+  @media (max-width: 720px) {
+    .exp-row,
+    .exp-row-compact {
+      grid-template-columns: 1fr;
+      gap: 0.32rem;
+      padding: 0.95rem 0;
+    }
+
+    .exp-location {
+      text-align: left;
+    }
+  }
+</style>
