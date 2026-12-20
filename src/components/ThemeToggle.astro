@@ -5,7 +5,7 @@
   type="button"
   class="theme-toggle"
   data-theme-toggle
-  aria-label="Switch color theme"
+  aria-label="Dark theme, switch to light"
   title="Toggle light and dark theme"
 >
   <span class="toggle-dot" aria-hidden="true"></span>
@@ -65,7 +65,7 @@
         if (label) {
           label.textContent = current.toUpperCase();
         }
-        btn.setAttribute("aria-label", `Switch to ${next} theme`);
+        btn.setAttribute("aria-label", `${current === "light" ? "Light" : "Dark"} theme, switch to ${next}`);
       });
     };
 
