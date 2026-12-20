@@ -20,6 +20,6 @@ export const profile: Profile = {
   github: "https://github.com/tbrom",
   linkedin: "https://www.linkedin.com/in/tylorbrom/",
   education: "B.S. Information Science & Technology (HCI/UX & Business) · Missouri S&T",
-  headline: "Tylor Brom",
+  headline: "Software Engineer in St. Louis.",
   bio: "Ten years working on large-scale web systems and AI engineering workflows across Equifax, Southwest Airlines, Best Buy, and Bayer, with a background in HCI and UX. Outside work, I build native Apple apps and developer tools.",
 };

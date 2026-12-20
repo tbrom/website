@@ -13,7 +13,6 @@ export const experience: ExperienceItem[] = [
     period: "2026 — Present",
     org: "Equifax",
     role: "Software Engineer",
-    location: "St. Louis, MO",
     current: true,
   },
   {
