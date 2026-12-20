@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 import ThemeToggle from "../components/ThemeToggle.astro";
+import { profile } from "../data/profile";
 
 interface Props {
   title: string;
@@ -87,8 +88,12 @@ const ogImageUrl = new URL(ogImage, Astro.site ?? "https://tylorbrom.com").toStr
     <footer class="site-footer">
       <div class="container">
         <div class="footer-inner">
-          <span>Tylor Brom</span>
-          <span>B.S. Information Science &amp; Technology (HCI/UX &amp; Business) · Missouri S&amp;T</span>
+          <span>© {new Date().getFullYear()} {profile.name}</span>
+          <div class="footer-links">
+            <a href={`mailto:${profile.email}`}>Email</a>
+            <a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </div>
         </div>
       </div>
     </footer>

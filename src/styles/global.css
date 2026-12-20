@@ -218,6 +218,20 @@ a {
   color: var(--text-muted);
 }
 
+.footer-links {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.footer-links a {
+  color: var(--text-muted);
+  transition: color 0.15s ease;
+}
+
+.footer-links a:hover {
+  color: var(--accent);
+}
+
 .section {
   margin-top: 3.5rem;
 }
