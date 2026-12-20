@@ -195,6 +195,12 @@ a {
   color: var(--accent);
 }
 
+.nav-divider {
+  width: 1px;
+  height: 12px;
+  background: var(--border-card);
+}
+
 .site-main {
   flex: 1;
   padding-top: 1.5rem;

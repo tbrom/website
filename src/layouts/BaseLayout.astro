@@ -62,18 +62,18 @@ const ogImageUrl = new URL(ogImage, Astro.site ?? "https://tylorbrom.com").toStr
     <header class="site-header">
       <div class="container">
         <div class="topbar">
-          <a class="brand" href="/">
+          <a
+            class="brand"
+            href="/"
+            aria-current={activeNav === "overview" ? "page" : undefined}
+          >
             <span class="brand-mark" aria-hidden="true"></span>
             <span>Tylor Brom</span>
           </a>
           <nav class="nav" aria-label="Primary">
-            <a
-              class:list={["nav-link", activeNav === "overview" && "active"]}
-              aria-current={activeNav === "overview" ? "page" : undefined}
-              href="/"
-            >
-              OVERVIEW
-            </a>
+            <a class="nav-link" href="/#experience">EXPERIENCE</a>
+            <a class="nav-link" href="/#code">CODE</a>
+            <span class="nav-divider" aria-hidden="true"></span>
             <a
               class:list={["nav-link", activeNav === "unbox" && "active"]}
               aria-current={activeNav === "unbox" ? "page" : undefined}
@@ -81,8 +81,6 @@ const ogImageUrl = new URL(ogImage, Astro.site ?? "https://tylorbrom.com").toStr
             >
               UNBOX
             </a>
-            <a class="nav-link" href="/#experience">EXPERIENCE</a>
-            <a class="nav-link" href="/#code">CODE</a>
             <ThemeToggle />
           </nav>
         </div>
