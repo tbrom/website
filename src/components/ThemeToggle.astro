@@ -9,7 +9,7 @@
   title="Toggle light and dark theme"
 >
   <span class="toggle-dot" aria-hidden="true"></span>
-  <span class="toggle-label" data-theme-label>LIGHT</span>
+  <span class="toggle-label" data-theme-label>DARK</span>
 </button>
 
 <style>
@@ -56,7 +56,7 @@
       document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
         const label = btn.querySelector("[data-theme-label]");
         if (label) {
-          label.textContent = next.toUpperCase();
+          label.textContent = current.toUpperCase();
         }
         btn.setAttribute("aria-label", `Switch to ${next} theme`);
       });
