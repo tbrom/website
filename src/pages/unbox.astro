@@ -21,7 +21,7 @@ import dailyMail from "../assets/unbox/daily-mail.png";
       <p class="eyebrow">CASE STUDY · PRIVATE PROJECT</p>
       <h1>Unbox — Package &amp; mail tracking organized around what you bought.</h1>
       <p class="cs-lead">
-        Most package trackers revolve around raw tracking codes and break when international shipments switch carriers mid-transit. Unbox starts from the order confirmation in Gmail and keeps every split box, carrier handoff leg, and USPS daily mail scan tied back to the actual item.
+        Most package trackers revolve around raw tracking codes and fall apart when international shipments switch carriers mid-transit. Unbox starts from the order confirmation in Gmail, keeping split boxes and handoff legs tied to the item you bought—alongside your daily USPS mail.
       </p>
     </div>
 
@@ -132,13 +132,8 @@ import dailyMail from "../assets/unbox/daily-mail.png";
         <p class="eyebrow">END-TO-END FLOW</p>
         <h3>From Gmail order email to unified delivery journey</h3>
         <p>
-          Recorded directly on iOS in synthetic demo mode. The clip walks through the item-first delivery list, opens a cross-border keyboard shipment that hands off from YunExpress to GOFO without creating duplicate cards, inspects the linked source emails, and switches into USPS Informed Delivery Daily Mail with household attribution.
+          Recorded directly on iOS in synthetic demo mode. The clip walks through the item-first delivery feed, opens a cross-border keyboard shipment that hands off from YunExpress to GOFO without spawning a duplicate entry, inspects the linked source emails, and switches into USPS Informed Delivery Daily Mail.
         </p>
-        <ul class="demo-points">
-          <li>Zero raw tracking numbers as primary headlines</li>
-          <li>First-mile and last-mile carrier legs stitched into one timeline</li>
-          <li>Daily Mail scans separated into important mail vs. flyers</li>
-        </ul>
       </div>
     </div>
   </section>
@@ -151,23 +146,16 @@ import dailyMail from "../assets/unbox/daily-mail.png";
 
     <div class="notes-grid">
       <article class="note">
-        <h3>Email Ingestion &amp; Carrier Stitching</h3>
+        <h3>Backend &amp; Contract</h3>
         <p>
-          Reads order confirmations and shipping notices directly through the Gmail API—no third-party inbox forwarding—using Gemini Flash with strict structured JSON schemas to parse arbitrary merchant layouts. A deterministic-first matching layer deduplicates follow-ups, while Ship24 webhooks merge international handoff legs (such as YunExpress to GOFO or UPS to USPS) into a single shipment timeline.
-        </p>
-      </article>
-
-      <article class="note">
-        <h3>Strict Contract Governance</h3>
-        <p>
-          A single containerized TypeScript/Hono service on Cloud Run handles Gmail sync, Firestore persistence, Ship24 webhooks, and direct HTTP/2 APNs milestone notifications. Route schemas defined with <code>@hono/zod-openapi</code> export an OpenAPI 3.1 contract consumed directly by Apple's <code>swift-openapi-generator</code> SwiftPM plugin, preventing model drift between server and client.
+          A single TypeScript/Hono service on Cloud Run reads order and shipping emails directly via the Gmail API, parses merchant layouts with Gemini Flash structured outputs, and deduplicates follow-ups before registering tracking numbers with Ship24 webhooks to stitch international legs (like YunExpress to GOFO). Route schemas in <code>@hono/zod-openapi</code> export OpenAPI 3.1 directly into Apple's <code>swift-openapi-generator</code> so client and server models stay in lockstep.
         </p>
       </article>
 
       <article class="note">
         <h3>Native Apple App</h3>
         <p>
-          Written in pure SwiftUI across iOS and macOS with local SwiftData caching—no cross-platform web wrappers or shopping feeds. Includes Live Activities, USPS Daily Mail home widgets, App Intents and Siri shortcuts, CoreSpotlight indexing, Household Sharing across multiple Gmail accounts, and proactive alerts for stalled customs holds and return windows.
+          Written in SwiftUI across iOS and macOS with local SwiftData caching—no cross-platform web wrappers or shopping feeds. Ships with Live Activities, USPS Daily Mail widgets, App Intents and CoreSpotlight search, Household Sharing across multiple Gmail accounts, and milestone-only APNs pushes including customs-hold and return-window alerts.
         </p>
       </article>
     </div>
@@ -315,24 +303,10 @@ import dailyMail from "../assets/unbox/daily-mail.png";
     max-width: 54ch;
   }
 
-  .demo-points {
-    margin-top: 1.15rem;
-    padding-left: 1.1rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-    font-size: 0.84rem;
-    color: var(--text-secondary);
-  }
-
-  .demo-points li::marker {
-    color: var(--accent);
-  }
-
   .notes-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.5rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
   }
 
   .note h3 {

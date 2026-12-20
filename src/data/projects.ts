@@ -10,7 +10,7 @@ export const unboxSummary = {
   kicker: "RECENT BUILD · 2026",
   name: "Unbox",
   shortDescription:
-    "Item-first iOS & macOS package tracker with Gemini email extraction, Ship24 carrier handoffs, and USPS Daily Mail.",
+    "Native iOS & macOS package tracker organized around what you bought—pulling orders from Gmail and stitching carrier handoffs into one timeline.",
   ctaLabel: "Read case study & demo →",
   href: "/unbox",
   platforms: "iOS · macOS · Widgets & Live Activities",
@@ -33,7 +33,7 @@ export const publicProjects: ProjectItem[] = [
     repoSlug: "mo-dmv-bot",
     url: "https://github.com/tbrom/mo-dmv-bot",
     description:
-      "Missouri DMV assistant using live Google Search grounding against dor.mo.gov, county-specific inspection logic, and offline mocked test suites.",
+      "Missouri DMV assistant grounded live against dor.mo.gov so registration rules and county inspection edge cases don't go stale.",
     stack: "React 19 · Node/Express · Gemini 2.5 Flash · Vitest",
   },
 ];
