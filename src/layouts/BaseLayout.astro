@@ -90,7 +90,6 @@ const ogImageUrl = new URL(ogImage, Astro.site ?? "https://tylorbrom.com").toStr
         <div class="footer-inner">
           <span>© {new Date().getFullYear()} {profile.name}</span>
           <div class="footer-links">
-            <a href={`mailto:${profile.email}`}>Email</a>
             <a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a>
             <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
           </div>
