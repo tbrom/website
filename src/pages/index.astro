@@ -46,18 +46,19 @@ import unboxHomeLight from "../assets/unbox/home-light.png";
           src={unboxHomeDark}
           alt="Unbox iOS home screen in dark mode showing item-first deliveries and Today's Mail"
           widths={[240, 420]}
-          sizes="154px"
+          sizes="142px"
           class="img-dark"
           loading="eager"
+          fetchpriority="high"
           decoding="async"
         />
         <Image
           src={unboxHomeLight}
           alt="Unbox iOS home screen in light mode showing item-first deliveries and Today's Mail"
           widths={[240, 420]}
-          sizes="154px"
+          sizes="142px"
           class="img-light"
-          loading="eager"
+          loading="lazy"
           decoding="async"
         />
       </div>

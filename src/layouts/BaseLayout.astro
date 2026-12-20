@@ -8,6 +8,7 @@ interface Props {
   description: string;
   activeNav?: "overview" | "unbox";
   ogImage?: string;
+  noindex?: boolean;
 }
 
 const {
@@ -15,6 +16,7 @@ const {
   description,
   activeNav,
   ogImage = "/og-image.png",
+  noindex = false,
 } = Astro.props;
 
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? "https://tylorbrom.com").toString();
@@ -28,7 +30,7 @@ const ogImageUrl = new URL(ogImage, Astro.site ?? "https://tylorbrom.com").toStr
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonicalUrl} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonicalUrl} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
     <meta property="og:type" content="website" />
@@ -65,10 +67,18 @@ const ogImageUrl = new URL(ogImage, Astro.site ?? "https://tylorbrom.com").toStr
             <span>Tylor Brom</span>
           </a>
           <nav class="nav" aria-label="Primary">
-            <a class:list={["nav-link", activeNav === "overview" && "active"]} href="/">
+            <a
+              class:list={["nav-link", activeNav === "overview" && "active"]}
+              aria-current={activeNav === "overview" ? "page" : undefined}
+              href="/"
+            >
               OVERVIEW
             </a>
-            <a class:list={["nav-link", activeNav === "unbox" && "active"]} href="/unbox">
+            <a
+              class:list={["nav-link", activeNav === "unbox" && "active"]}
+              aria-current={activeNav === "unbox" ? "page" : undefined}
+              href="/unbox/"
+            >
               UNBOX
             </a>
             <a class="nav-link" href="/#experience">EXPERIENCE</a>

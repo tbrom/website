@@ -60,6 +60,8 @@ import dailyMail from "../assets/unbox/daily-mail.png";
             widths={[280, 520]}
             sizes="(max-width: 720px) 46vw, 200px"
             class="img-dark"
+            loading="eager"
+            fetchpriority="high"
           />
           <Image
             src={homeLight}
@@ -67,6 +69,7 @@ import dailyMail from "../assets/unbox/daily-mail.png";
             widths={[280, 520]}
             sizes="(max-width: 720px) 46vw, 200px"
             class="img-light"
+            loading="lazy"
           />
         </div>
         <figcaption>01 / Item-first feed + USPS mail</figcaption>
@@ -79,6 +82,8 @@ import dailyMail from "../assets/unbox/daily-mail.png";
             alt="Unbox shipment detail showing Keychron Q1 Pro status and Apple Maps route"
             widths={[280, 520]}
             sizes="(max-width: 720px) 46vw, 200px"
+            loading="eager"
+            fetchpriority="high"
           />
         </div>
         <figcaption>02 / Unified progress + route map</figcaption>
@@ -91,6 +96,7 @@ import dailyMail from "../assets/unbox/daily-mail.png";
             alt="Unbox delivery journey showing YunExpress to GOFO handoff and source emails"
             widths={[280, 520]}
             sizes="(max-width: 720px) 46vw, 200px"
+            loading="eager"
           />
         </div>
         <figcaption>03 / YunExpress → GOFO handoff stitch</figcaption>
@@ -103,6 +109,7 @@ import dailyMail from "../assets/unbox/daily-mail.png";
             alt="Unbox mail scan screen with household attribution and envelope previews"
             widths={[280, 520]}
             sizes="(max-width: 720px) 46vw, 200px"
+            loading="eager"
           />
         </div>
         <figcaption>04 / Mail scans + household triage</figcaption>
@@ -121,10 +128,13 @@ import dailyMail from "../assets/unbox/daily-mail.png";
         <video
           controls
           playsinline
+          muted
+          width="462"
+          height="1000"
           preload="none"
           poster="/media/unbox-poster.jpg"
           src="/media/unbox-demo.mp4"
-          aria-label="Unbox iOS app walkthrough demo"
+          aria-label="Silent screen recording of the Unbox iOS app walkthrough"
         ></video>
       </div>
 

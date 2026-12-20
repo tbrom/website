@@ -12,7 +12,7 @@ export const unboxSummary = {
   shortDescription:
     "Native iOS & macOS package tracker organized around what you bought—pulling orders from Gmail and stitching carrier handoffs into one timeline.",
   ctaLabel: "Read case study & demo →",
-  href: "/unbox",
+  href: "/unbox/",
   platforms: "iOS · macOS · Widgets & Live Activities",
   backend: "TypeScript / Hono · Cloud Run · Firestore",
   contract: "OpenAPI 3.1 → swift-openapi-generator",
