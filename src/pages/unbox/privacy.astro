@@ -1,0 +1,192 @@
+---
+import UnboxLayout from "../../layouts/UnboxLayout.astro";
+---
+
+<UnboxLayout
+  title="Privacy Policy — Unbox"
+  description="How Unbox handles Sign in with Apple authentication, optional read-only Gmail access, USPS mail scans, carrier tracking, and on-device privacy."
+  activeNav="privacy"
+>
+  <a class="back-link" href="/unbox/">← Back to Unbox overview</a>
+
+  <header class="doc-header">
+    <p class="eyebrow">PRIVACY POLICY · UPDATED DECEMBER 2026</p>
+    <h1>Built for personal &amp; household tracking—never for ad profiling.</h1>
+    <p class="doc-lead">
+      Unbox is a private, invite-only Apple app built by Tylor Brom. It contains no advertising SDKs, no third-party behavioral analytics, and no data broker sharing. You control every connected inbox and can delete your account and stored data at any time.
+    </p>
+  </header>
+
+  <div class="doc-body">
+    <section class="doc-section">
+      <h2>1. Data Unbox Accesses</h2>
+      <ul>
+        <li>
+          <strong>Sign in with Apple:</strong> Used to verify your identity via Apple's published cryptographic keys (JWKS) and create your private workspace or join an invited household.
+        </li>
+        <li>
+          <strong>Gmail (optional, read-only OAuth):</strong> When you choose to connect Gmail, Unbox requests read-only access solely to locate order confirmations, shipping notices, delivery updates, and USPS Informed Delivery digests. Unbox never sends, modifies, or deletes email on your behalf.
+        </li>
+        <li>
+          <strong>Calendar (optional, write-only):</strong> Exporting expected deliveries to Apple Calendar uses write-only permission so Unbox can add delivery events without reading existing calendar entries.
+        </li>
+        <li>
+          <strong>Camera (optional, on-device only):</strong> Scanning package barcodes uses Apple VisionKit directly on your device. Camera frames and photos are never uploaded or stored.
+        </li>
+      </ul>
+    </section>
+
+    <section class="doc-section">
+      <h2>2. How Data Is Processed &amp; Stored</h2>
+      <ul>
+        <li>
+          <strong>Workspace-scoped storage:</strong> Orders, tracking events, USPS mail digests, and notification history are stored in Google Cloud Firestore scoped strictly to your authenticated personal or household workspace.
+        </li>
+        <li>
+          <strong>Encrypted OAuth tokens:</strong> Per-user Gmail refresh tokens are encrypted at rest with AES-256-GCM using keys managed in Google Cloud Secret Manager. Session bearer tokens are stored hashed—never in plaintext.
+        </li>
+        <li>
+          <strong>Structured email &amp; mail scan extraction:</strong> Matched shipping emails and USPS Informed Delivery envelope scan images are processed through Google Cloud Vertex AI / Gemini to extract item names, merchants, order numbers, tracking codes, mail senders, and household recipients. Vertex AI API calls are not used to train foundation models.
+        </li>
+        <li>
+          <strong>Carrier tracking requests:</strong> Direct carrier APIs (USPS, UPS, FedEx) and Ship24 handoff lookups receive only tracking numbers and carrier codes—never your email body, merchant receipt, or order total.
+        </li>
+      </ul>
+    </section>
+
+    <section class="doc-section">
+      <h2>3. Household Workspaces</h2>
+      <p>
+        If you join an invite-gated household workspace, orders and USPS mail digests synced to that household are visible to members of the same household. Each member connects and revokes their own Gmail OAuth token independently—disconnecting one member's inbox never affects another member's account.
+      </p>
+    </section>
+
+    <section class="doc-section">
+      <h2>4. On-Device &amp; Lock Screen Privacy</h2>
+      <ul>
+        <li>
+          <strong>Device-local Keychain:</strong> Session credentials are stored in your device's Keychain with non-iCloud-synchronizable attributes shared only with Unbox's own app extensions (such as Widgets).
+        </li>
+        <li>
+          <strong>Lock Screen redaction:</strong> Order titles, thumbnails, Mail senders, and summaries are marked <code>.privacySensitive()</code> across Widgets, Live Activities, and Apple Watch complications, and raw tracking numbers are omitted from Lock Screen headlines.
+        </li>
+      </ul>
+    </section>
+
+    <section class="doc-section">
+      <h2>5. Your Controls &amp; Deletion</h2>
+      <ul>
+        <li>
+          <strong>Disconnect Gmail:</strong> Revoke Gmail access from <strong>Settings → Gmail &amp; Sync</strong> (or your Google Account permissions page) at any time; Unbox deletes the stored encrypted refresh token immediately.
+        </li>
+        <li>
+          <strong>Session management:</strong> Sign out the current device or revoke all active sessions across your Apple devices from <strong>Settings → Account &amp; Security</strong> (iOS) or <strong>Settings → Account</strong> (Mac).
+        </li>
+        <li>
+          <strong>Account deletion:</strong> Permanently delete your Unbox account from <strong>Settings → Account &amp; Security</strong> (iOS) or <strong>Settings → Account</strong> (Mac). For personal workspaces, all workspace data is permanently deleted; in a shared household workspace, your user record, sessions, devices, and Gmail connection are removed while preserving the shared household for remaining members.
+        </li>
+      </ul>
+    </section>
+
+    <section class="doc-section">
+      <h2>6. Questions</h2>
+      <p>
+        Unbox is currently private and invite-only. For privacy questions or data requests, see{" "}
+        <a class="inline-link" href="/unbox/support/">Unbox Support</a>.
+      </p>
+    </section>
+  </div>
+</UnboxLayout>
+
+<style>
+  .back-link {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--accent);
+    margin-bottom: 1.75rem;
+    border-bottom: 1px solid transparent;
+    padding-bottom: 2px;
+    transition: border-color 0.15s ease;
+  }
+
+  .back-link:hover {
+    border-bottom-color: var(--accent);
+  }
+
+  .doc-header {
+    max-width: 64ch;
+    margin-bottom: 2.5rem;
+  }
+
+  .doc-header h1 {
+    font-size: clamp(1.7rem, 3vw, 2.15rem);
+    font-weight: 600;
+    line-height: 1.18;
+    margin-top: 0.65rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .doc-lead {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.65;
+  }
+
+  .doc-body {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+    max-width: 68ch;
+  }
+
+  .doc-section {
+    padding-top: 1.35rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .doc-section h2 {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    margin-bottom: 0.8rem;
+  }
+
+  .doc-section p,
+  .doc-section li {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.66;
+  }
+
+  .doc-section ul {
+    padding-left: 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .doc-section strong {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  .doc-section code {
+    font-family: var(--font-mono);
+    font-size: 0.82em;
+    color: var(--text-primary);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 4px;
+    padding: 0.08rem 0.3rem;
+  }
+
+  .inline-link {
+    color: var(--accent);
+    border-bottom: 1px solid var(--accent);
+    padding-bottom: 1px;
+  }
+</style>

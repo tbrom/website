@@ -1,0 +1,337 @@
+---
+import { Image } from "astro:assets";
+import UnboxLayout from "../../layouts/UnboxLayout.astro";
+import UnboxArchitectureDiagram from "../../components/UnboxArchitectureDiagram.astro";
+import { unboxSummary } from "../../data/projects";
+import homeDark from "../../assets/unbox/home-dark.png";
+import homeLight from "../../assets/unbox/home-light.png";
+import detailMap from "../../assets/unbox/detail-map.png";
+import handoffTimeline from "../../assets/unbox/handoff-timeline.png";
+import dailyMail from "../../assets/unbox/daily-mail.png";
+---
+
+<UnboxLayout
+  title="Unbox — Engineering Case Study · Tylor Brom"
+  description="Architecture deep dive for Unbox: six native SwiftUI targets, Cloud Run Hono API, Firestore multi-tenant households, Gemini structured extraction, hybrid direct-carrier and Ship24 tracking, and OpenAPI 3.1 contract codegen."
+  activeNav="engineering"
+>
+  <a class="back-link" href="/unbox/">← Back to Unbox product overview</a>
+
+  <section class="cs-header" aria-label="Unbox engineering summary">
+    <div class="cs-intro">
+      <p class="eyebrow">ENGINEERING CASE STUDY · PRIVATE PROJECT</p>
+      <h1>One Cloud Run service, six native Apple targets, and a generated OpenAPI 3.1 contract.</h1>
+      <p class="cs-lead">
+        Unbox turns unstructured Gmail order receipts and USPS Informed Delivery digests into a unified, workspace-scoped delivery feed—combining direct carrier APIs, cross-border leg stitching, and native SwiftUI clients across iPhone, iPad, Mac, and Apple Watch.
+      </p>
+    </div>
+
+    <dl class="spec-rail">
+      <div>
+        <dt>Platforms</dt>
+        <dd>{unboxSummary.platforms}</dd>
+      </div>
+      <div>
+        <dt>Backend</dt>
+        <dd>{unboxSummary.backend}</dd>
+      </div>
+      <div>
+        <dt>Contract</dt>
+        <dd>{unboxSummary.contract}</dd>
+      </div>
+      <div>
+        <dt>Status</dt>
+        <dd>{unboxSummary.status}</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="section" aria-labelledby="architecture-heading">
+    <div class="section-head">
+      <h2 id="architecture-heading">System Architecture</h2>
+      <span>6 APPLE TARGETS · 1 CLOUD RUN SERVICE</span>
+    </div>
+
+    <UnboxArchitectureDiagram />
+
+    <div class="notes-grid">
+      <article class="note">
+        <h3>Backend &amp; Contract</h3>
+        <p>
+          A single TypeScript/Hono service on Cloud Run reads order and shipping emails directly via Gmail OAuth, extracts structured items with Vertex AI / Gemini, and routes domestic shipments through opt-in direct USPS, UPS, and FedEx APIs with adaptive polling while reserving Ship24 webhooks to stitch cross-border handoffs (like YunExpress to GOFO). Workspace-scoped Firestore collections support solo users and invite-gated Sign in with Apple households alike, while <code>@hono/zod-openapi</code> exports OpenAPI 3.1 directly into Apple's <code>swift-openapi-generator</code> so client and server models never drift.
+        </p>
+      </article>
+
+      <article class="note">
+        <h3>Native Apple Ecosystem</h3>
+        <p>
+          Six XcodeGen targets built in SwiftUI with local SwiftData caching and WCAG 2.1 AA contrast: the adaptive iOS, iPadOS, and macOS app (pull-to-refresh across touch and trackpad, non-blocking Undo toasts, macOS menu bar popover with quick-add, Delivery Calendar with EventKit export, and an iOS VisionKit barcode label scanner), configurable AppIntent widgets and Live Activities sharing Keychain and App Group snapshots, plus an Apple Watch companion app with urgency sections, handoff badges, and Smart Stack complications synced via <code>WatchConnectivity</code> through a zero-dependency <code>WatchShared</code> payload.
+        </p>
+      </article>
+
+      <article class="note">
+        <h3>Hybrid Tracking Router</h3>
+        <p>
+          Rather than burning third-party webhook credits on every domestic box, a provider router inspects carrier eligibility and credentials at sync time. Domestic USPS v3, UPS v1, and FedEx v1 shipments poll on an adaptive cadence (15 minutes out for delivery, hourly in transit, 4 hours pre-transit) with per-carrier rate-limit isolation, while international and hybrid handoff carriers stay on Ship24 webhooks automatically.
+        </p>
+      </article>
+
+      <article class="note">
+        <h3>Security &amp; Privacy Boundaries</h3>
+        <p>
+          Sign in with Apple identity tokens are verified server-side against Apple's JWKS, session bearer tokens are stored hashed in Firestore and held in device-local Keychain access groups, and per-user Gmail refresh tokens are encrypted at rest with AES-256-GCM. Sensitive order titles and mail senders are marked <code>.privacySensitive()</code> across Lock Screen surfaces.{" "}
+          <a class="inline-link" href="/unbox/privacy/">Full privacy details →</a>
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="screens-heading">
+    <div class="section-head">
+      <h2 id="screens-heading">Interface Snapshots</h2>
+      <span>iOS · DEMO DATA</span>
+    </div>
+
+    <div class="gallery">
+      <figure class="shot">
+        <div class="shot-frame">
+          <Image
+            src={homeDark}
+            alt="Unbox dark mode home screen showing item-first cards and Today's Mail"
+            widths={[180, 320, 420]}
+            sizes="(max-width: 720px) 44vw, 190px"
+            class="img-dark"
+            loading="lazy"
+          />
+          <Image
+            src={homeLight}
+            alt="Unbox light mode home screen showing item-first cards and Today's Mail"
+            widths={[180, 320, 420]}
+            sizes="(max-width: 720px) 44vw, 190px"
+            class="img-light"
+            loading="lazy"
+          />
+        </div>
+        <figcaption>01 / Item-first feed + USPS mail</figcaption>
+      </figure>
+
+      <figure class="shot">
+        <div class="shot-frame shot-frame-light">
+          <Image
+            src={detailMap}
+            alt="Unbox shipment detail showing Keychron Q1 Pro status and Apple Maps route"
+            widths={[180, 320, 420]}
+            sizes="(max-width: 720px) 44vw, 190px"
+            loading="lazy"
+          />
+        </div>
+        <figcaption>02 / Unified progress + route map</figcaption>
+      </figure>
+
+      <figure class="shot">
+        <div class="shot-frame shot-frame-light">
+          <Image
+            src={handoffTimeline}
+            alt="Unbox delivery journey showing YunExpress to GOFO handoff and source emails"
+            widths={[180, 320, 420]}
+            sizes="(max-width: 720px) 44vw, 190px"
+            loading="lazy"
+          />
+        </div>
+        <figcaption>03 / YunExpress → GOFO handoff stitch</figcaption>
+      </figure>
+
+      <figure class="shot">
+        <div class="shot-frame shot-frame-light">
+          <Image
+            src={dailyMail}
+            alt="Unbox mail scan screen with household attribution and envelope previews"
+            widths={[180, 320, 420]}
+            sizes="(max-width: 720px) 44vw, 190px"
+            loading="lazy"
+          />
+        </div>
+        <figcaption>04 / Mail scans + household triage</figcaption>
+      </figure>
+    </div>
+
+    <p class="demo-bridge">
+      Looking for the silent 34-second iOS walkthrough?{" "}
+      <a class="inline-link" href="/unbox/#demo">Watch it on the product page →</a>
+    </p>
+  </section>
+</UnboxLayout>
+
+<style>
+  .back-link {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--accent);
+    margin-bottom: 1.75rem;
+    border-bottom: 1px solid transparent;
+    padding-bottom: 2px;
+    transition: border-color 0.15s ease;
+  }
+
+  .back-link:hover {
+    border-bottom-color: var(--accent);
+  }
+
+  .cs-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.75fr);
+    gap: 2.25rem;
+    align-items: end;
+  }
+
+  .cs-intro h1 {
+    font-size: clamp(1.7rem, 3.1vw, 2.15rem);
+    font-weight: 500;
+    line-height: 1.18;
+    margin-top: 0.7rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .cs-lead {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    max-width: 56ch;
+  }
+
+  .spec-rail {
+    margin: 0;
+    border-left: 1px solid var(--border-card);
+    padding-left: 1.35rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+  }
+
+  .spec-rail dt {
+    color: var(--text-primary);
+    font-weight: 500;
+    margin-bottom: 0.1rem;
+  }
+
+  .spec-rail dd {
+    margin: 0;
+    color: var(--text-muted);
+  }
+
+  .notes-grid {
+    margin-top: 1.75rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem 2rem;
+  }
+
+  .note h3 {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    margin-bottom: 0.55rem;
+  }
+
+  .note p {
+    font-size: 0.87rem;
+    color: var(--text-secondary);
+    line-height: 1.62;
+  }
+
+  .note code {
+    font-family: var(--font-mono);
+    font-size: 0.8em;
+    color: var(--text-primary);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 4px;
+    padding: 0.08rem 0.3rem;
+  }
+
+  .inline-link {
+    color: var(--accent);
+    border-bottom: 1px solid var(--accent);
+    padding-bottom: 1px;
+    white-space: nowrap;
+  }
+
+  .gallery {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-card);
+    border-radius: 12px;
+    padding: 1.4rem;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.1rem;
+  }
+
+  .shot {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .shot-frame {
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid var(--device-border);
+    box-shadow: var(--device-shadow);
+    background: #000;
+  }
+
+  .shot-frame-light,
+  :root[data-theme="light"] .shot-frame {
+    background: #fff;
+  }
+
+  .shot-frame img {
+    width: 100%;
+    height: auto;
+  }
+
+  .shot figcaption {
+    font-family: var(--font-mono);
+    font-size: 0.69rem;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+
+  .demo-bridge {
+    margin-top: 1.1rem;
+    font-size: 0.87rem;
+    color: var(--text-secondary);
+  }
+
+  @media (max-width: 820px) {
+    .cs-header,
+    .notes-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .spec-rail {
+      border-left: none;
+      padding-left: 0;
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 1.1rem;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem 1.25rem;
+    }
+
+    .gallery {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 480px) {
+    .spec-rail {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

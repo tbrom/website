@@ -11,7 +11,7 @@ export const unboxSummary = {
   name: "Unbox",
   shortDescription:
     "Native package tracker across iPhone, iPad, Mac, and Apple Watch—pulling orders from Gmail and stitching carrier handoffs into one timeline.",
-  ctaLabel: "Read case study & demo →",
+  ctaLabel: "Explore Unbox →",
   href: "/unbox/",
   platforms: "iOS · iPadOS · macOS · watchOS",
   backend: "TypeScript / Hono · Cloud Run · Firestore",

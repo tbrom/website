@@ -1,0 +1,263 @@
+---
+import { Image } from "astro:assets";
+import "../styles/global.css";
+import ThemeToggle from "../components/ThemeToggle.astro";
+import iconDark from "../assets/unbox/icon-dark.png";
+import iconLight from "../assets/unbox/icon-light.png";
+
+interface Props {
+  title: string;
+  description: string;
+  activeNav?: "overview" | "engineering" | "privacy" | "support";
+  ogImage?: string;
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  activeNav,
+  ogImage = "/og-image.png",
+  noindex = false,
+} = Astro.props;
+
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? "https://tylorbrom.com").toString();
+const ogImageUrl = new URL(ogImage, Astro.site ?? "https://tylorbrom.com").toString();
+---
+
+<!doctype html>
+<html lang="en" data-theme="dark" data-brand="unbox">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonicalUrl} />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageUrl} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <script is:inline>
+      (() => {
+        let theme = "dark";
+        try {
+          if (localStorage.getItem("theme") === "light") {
+            theme = "light";
+          }
+        } catch {}
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container">
+        <div class="topbar">
+          <div class="brand-cluster">
+            <a
+              class="unbox-brand"
+              href="/unbox/"
+            >
+              <span class="app-icon-mini" aria-hidden="true">
+                <Image
+                  src={iconDark}
+                  alt=""
+                  width={28}
+                  height={28}
+                  class="img-dark"
+                  loading="eager"
+                />
+                <Image
+                  src={iconLight}
+                  alt=""
+                  width={28}
+                  height={28}
+                  class="img-light"
+                  loading="eager"
+                />
+              </span>
+              <span>Unbox</span>
+            </a>
+            <span class="brand-sep" aria-hidden="true">/</span>
+            <a class="byline-link" href="/">by Tylor Brom</a>
+          </div>
+
+          <nav class="nav" aria-label="Unbox navigation">
+            <a
+              class:list={["nav-link", activeNav === "overview" && "active"]}
+              aria-current={activeNav === "overview" ? "page" : undefined}
+              href="/unbox/"
+            >
+              OVERVIEW
+            </a>
+            <a
+              class:list={["nav-link", activeNav === "engineering" && "active"]}
+              aria-current={activeNav === "engineering" ? "page" : undefined}
+              href="/unbox/engineering/"
+            >
+              ENGINEERING
+            </a>
+            <a
+              class:list={["nav-link", activeNav === "privacy" && "active"]}
+              aria-current={activeNav === "privacy" ? "page" : undefined}
+              href="/unbox/privacy/"
+            >
+              PRIVACY
+            </a>
+            <a
+              class:list={["nav-link", activeNav === "support" && "active"]}
+              aria-current={activeNav === "support" ? "page" : undefined}
+              href="/unbox/support/"
+            >
+              SUPPORT
+            </a>
+            <ThemeToggle />
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" class="site-main">
+      <div class="container">
+        <slot />
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-inner">
+          <span>
+            Unbox · Private Apple app by <a class="footer-author" href="/">Tylor Brom</a>
+          </span>
+          <div class="footer-links">
+            <a href="/unbox/">Overview</a>
+            <a href="/unbox/engineering/">Engineering</a>
+            <a href="/unbox/privacy/">Privacy</a>
+            <a href="/unbox/support/">Support</a>
+            <a href="/">Portfolio</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  :root[data-brand="unbox"],
+  :root[data-brand="unbox"][data-theme="dark"] {
+    --bg-canvas: #141210;
+    --bg-surface: #1c1917;
+    --bg-surface-hover: #24201c;
+    --border-subtle: #29231f;
+    --border-card: #342c26;
+    --border-strong: #493e36;
+    --text-primary: #f6f1eb;
+    --text-secondary: #b3a89e;
+    --text-muted: #988d82;
+    --accent: #e5a160;
+    --accent-soft: rgba(229, 161, 96, 0.14);
+    --device-border: #3c332c;
+    --device-shadow: 0 18px 42px rgba(0, 0, 0, 0.44);
+  }
+
+  :root[data-brand="unbox"][data-theme="light"] {
+    --bg-canvas: #fcfaf7;
+    --bg-surface: #f5f0e8;
+    --bg-surface-hover: #ede5d8;
+    --border-subtle: #e8dfd3;
+    --border-card: #dfd3c3;
+    --border-strong: #cbbba6;
+    --text-primary: #1a1613;
+    --text-secondary: #4e463e;
+    --text-muted: #665c52;
+    --accent: #9c4a0a;
+    --accent-soft: rgba(156, 74, 10, 0.09);
+    --device-border: rgba(26, 22, 19, 0.14);
+    --device-shadow: 0 14px 32px rgba(26, 22, 19, 0.1);
+  }
+</style>
+
+<style>
+  .brand-cluster {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+
+  .unbox-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    white-space: nowrap;
+  }
+
+  .app-icon-mini {
+    width: 26px;
+    height: 26px;
+    border-radius: 6.5px;
+    overflow: hidden;
+    border: 1px solid var(--border-card);
+    flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+  }
+
+  .app-icon-mini img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .brand-sep {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--border-strong);
+  }
+
+  .byline-link {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    transition: color 0.15s ease;
+    white-space: nowrap;
+  }
+
+  .byline-link:hover {
+    color: var(--accent);
+  }
+
+  .footer-author {
+    color: var(--text-secondary);
+    border-bottom: 1px solid var(--border-strong);
+    padding-bottom: 1px;
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .footer-author:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  @media (max-width: 680px) {
+    .footer-links {
+      flex-wrap: wrap;
+      gap: 0.65rem 1.1rem;
+    }
+  }
+</style>

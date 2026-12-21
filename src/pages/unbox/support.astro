@@ -1,0 +1,249 @@
+---
+import UnboxLayout from "../../layouts/UnboxLayout.astro";
+import { profile } from "../../data/profile";
+---
+
+<UnboxLayout
+  title="Support — Unbox"
+  description="Help and common questions for Unbox, a private invite-only package and mail tracker for iPhone, iPad, Mac, and Apple Watch."
+  activeNav="support"
+>
+  <a class="back-link" href="/unbox/">← Back to Unbox overview</a>
+
+  <header class="doc-header">
+    <p class="eyebrow">SUPPORT · PRIVATE INVITE-ONLY BETA</p>
+    <h1>Help for invited Unbox users.</h1>
+    <p class="doc-lead">
+      Unbox is currently a private personal and household app and is not open for public sign-ups. Below are quick answers for invited testers across iPhone, iPad, Mac, and Apple Watch.
+    </p>
+  </header>
+
+  <section class="section" aria-labelledby="faq-heading">
+    <div class="section-head">
+      <h2 id="faq-heading">Common Questions</h2>
+      <span>iOS · iPadOS · macOS · watchOS</span>
+    </div>
+
+    <div class="faq-list">
+      <details class="faq-item" open>
+        <summary>Is Unbox available on the App Store or public TestFlight?</summary>
+        <p>
+          Not yet. Unbox is currently invite-only for personal and household use while carrier integrations and multi-platform polish evolve.
+        </p>
+      </details>
+
+      <details class="faq-item">
+        <summary>How do I connect or reconnect Gmail?</summary>
+        <p>
+          Open <strong>Settings → Gmail &amp; Sync</strong> inside Unbox and tap <strong>Connect Gmail</strong> (or <strong>Reconnect Gmail</strong> if Google expired your session). Each household member connects their own inbox independently—your refresh token is encrypted at rest and never shared with other members.
+        </p>
+      </details>
+
+      <details class="faq-item">
+        <summary>How do USPS Informed Delivery mail scans appear?</summary>
+        <p>
+          Once you are enrolled in USPS Informed Delivery and your Gmail inbox is connected, Unbox automatically detects your daily USPS digest email and renders envelope previews in the <strong>Today's Mail</strong> banner and <strong>Mail</strong> screen.
+        </p>
+      </details>
+
+      <details class="faq-item">
+        <summary>How do I refresh a shipment manually?</summary>
+        <p>
+          Pull down on the order feed, order detail screen, Mail view, or Notifications inbox—pull-to-refresh works on both touchscreens and macOS trackpads. You can also choose <strong>Refresh Tracking</strong> from the <strong>…</strong> menu on any order detail screen (or press <code>⌥⌘R</code> on Mac to refresh the selected order, and <code>⌘R</code> to sync Gmail).
+        </p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Why does an order show two carriers, like YunExpress → GOFO?</summary>
+        <p>
+          Many cross-border and economy packages start with an origin carrier and hand off to a local last-mile carrier after customs or regional sort. Unbox stitches both tracking legs onto the same order so you follow one continuous timeline instead of duplicate entries.
+        </p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Why aren't deliveries updating on my Apple Watch?</summary>
+        <p>
+          The Apple Watch app and Smart Stack complications receive snapshots directly from your paired iPhone over <code>WatchConnectivity</code>. Open Unbox briefly on your iPhone with Bluetooth in range to push a fresh snapshot to your wrist.
+        </p>
+      </details>
+
+      <details class="faq-item">
+        <summary>How do I disconnect Gmail or delete my account?</summary>
+        <p>
+          You can disconnect Gmail in <strong>Settings → Gmail &amp; Sync</strong>, and sign out all devices or permanently delete your account in <strong>Settings → Account &amp; Security</strong> (iOS) or <strong>Settings → Account</strong> (Mac). See the{" "}
+          <a class="inline-link" href="/unbox/privacy/">Privacy Policy</a> for full details on how data is stored and removed.
+        </p>
+      </details>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="contact-heading">
+    <div class="section-head">
+      <h2 id="contact-heading">Getting in Touch</h2>
+      <span>DIRECT &amp; PROFILES</span>
+    </div>
+
+    <div class="contact-card">
+      <p>
+        Invited household members and beta testers can message Tylor directly with bug reports, missed merchant emails, or carrier quirks. For general inquiries about the project, you can reach Tylor via GitHub or LinkedIn:
+      </p>
+      <div class="contact-links">
+        <a class="btn-secondary" href={profile.github} target="_blank" rel="noopener noreferrer">
+          GitHub ↗
+        </a>
+        <a class="btn-secondary" href={profile.linkedin} target="_blank" rel="noopener noreferrer">
+          LinkedIn ↗
+        </a>
+        <a class="btn-secondary" href="/unbox/engineering/">
+          Engineering Case Study →
+        </a>
+      </div>
+    </div>
+  </section>
+</UnboxLayout>
+
+<style>
+  .back-link {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--accent);
+    margin-bottom: 1.75rem;
+    border-bottom: 1px solid transparent;
+    padding-bottom: 2px;
+    transition: border-color 0.15s ease;
+  }
+
+  .back-link:hover {
+    border-bottom-color: var(--accent);
+  }
+
+  .doc-header {
+    max-width: 62ch;
+  }
+
+  .doc-header h1 {
+    font-size: clamp(1.7rem, 3vw, 2.15rem);
+    font-weight: 600;
+    line-height: 1.18;
+    margin-top: 0.65rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .doc-lead {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.65;
+  }
+
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-width: 72ch;
+  }
+
+  .faq-item {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-card);
+    border-radius: 12px;
+    padding: 1rem 1.2rem;
+  }
+
+  .faq-item summary {
+    cursor: pointer;
+    font-family: var(--font-heading);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-item summary::after {
+    content: "+";
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .faq-item[open] summary::after {
+    content: "−";
+  }
+
+  .faq-item p {
+    margin-top: 0.75rem;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    line-height: 1.64;
+  }
+
+  .faq-item strong {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  .faq-item code {
+    font-family: var(--font-mono);
+    font-size: 0.82em;
+    color: var(--text-primary);
+    background: var(--bg-canvas);
+    border: 1px solid var(--border-subtle);
+    border-radius: 4px;
+    padding: 0.08rem 0.3rem;
+  }
+
+  .inline-link {
+    color: var(--accent);
+    border-bottom: 1px solid var(--accent);
+    padding-bottom: 1px;
+  }
+
+  .contact-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-card);
+    border-radius: 12px;
+    padding: 1.4rem 1.5rem;
+    max-width: 72ch;
+  }
+
+  .contact-card p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.64;
+    margin-bottom: 1.15rem;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-primary);
+    background: var(--bg-canvas);
+    border: 1px solid var(--border-card);
+    border-radius: 8px;
+    padding: 0.52rem 0.95rem;
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+</style>
