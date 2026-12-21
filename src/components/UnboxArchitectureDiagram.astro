@@ -12,7 +12,7 @@
     >
       <title id="arch-title">Unbox system architecture</title>
       <desc id="arch-desc">
-        System diagram showing Apple surfaces (iOS, iPadOS, macOS app, Widgets and Live Activities, and Apple Watch with Complications) communicating over OpenAPI 3.1 REST with a Google Cloud Run Hono API and Cloud Firestore, connected to Gmail API, Vertex AI Gemini, Ship24 webhooks, and Apple Push Notification Service.
+        System diagram showing Apple surfaces (iOS, iPadOS, macOS app, Widgets and Live Activities, and Apple Watch with Complications) communicating over OpenAPI 3.1 REST with a Google Cloud Run Hono API and Cloud Firestore, connected to Gmail API, Vertex AI Gemini, direct carrier tracking APIs (USPS, UPS, FedEx) plus Ship24 handoff webhooks, and Apple Push Notification Service.
       </desc>
 
       <defs>
@@ -104,8 +104,8 @@
       <text x="642" y="175" class="node-sub">Structured JSON extraction</text>
 
       <rect x="628" y="204" width="224" height="60" rx="8" class="node-box" />
-      <text x="642" y="229" class="node-title">Ship24 Webhooks</text>
-      <text x="642" y="249" class="node-sub">Multi-carrier leg stitching</text>
+      <text x="642" y="229" class="node-title">Carrier APIs &amp; Ship24</text>
+      <text x="642" y="249" class="node-sub">USPS, UPS, FedEx · Leg stitching</text>
 
       <rect x="628" y="278" width="224" height="60" rx="8" class="node-box" />
       <text x="642" y="303" class="node-title">Apple Push (APNs)</text>

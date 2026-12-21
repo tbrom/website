@@ -12,7 +12,7 @@ import dailyMail from "../assets/unbox/daily-mail.png";
 
 <BaseLayout
   title="Unbox — Case Study · Tylor Brom"
-  description="Item-first package and mail tracker across iPhone, iPad, Mac, and Apple Watch, built with SwiftUI, Cloud Run, Firestore, Gemini structured extraction, Ship24 webhooks, and OpenAPI 3.1 contract codegen."
+  description="Item-first package and mail tracker across iPhone, iPad, Mac, and Apple Watch, built with SwiftUI, Cloud Run, Firestore, Gemini structured extraction, hybrid direct-carrier and Ship24 tracking, and OpenAPI 3.1 contract codegen."
   activeNav="unbox"
 >
   <a class="back-link" href="/">← Back to overview</a>
@@ -121,7 +121,7 @@ import dailyMail from "../assets/unbox/daily-mail.png";
   <section class="section" aria-labelledby="demo-heading">
     <div class="section-head">
       <h2 id="demo-heading">Live Recording</h2>
-      <span>38s · CLICK TO PLAY</span>
+      <span>34s · CLICK TO PLAY</span>
     </div>
 
     <div class="demo-panel">
@@ -130,7 +130,7 @@ import dailyMail from "../assets/unbox/daily-mail.png";
           controls
           playsinline
           muted
-          width="462"
+          width="460"
           height="1000"
           preload="none"
           poster="/media/unbox-poster.jpg"
@@ -161,14 +161,14 @@ import dailyMail from "../assets/unbox/daily-mail.png";
       <article class="note">
         <h3>Backend &amp; Contract</h3>
         <p>
-          A single TypeScript/Hono service on Cloud Run reads order and shipping emails directly via Gmail OAuth, extracts structured items with Vertex AI / Gemini, and deduplicates follow-ups before registering tracking numbers with Ship24 webhooks to stitch international legs (like YunExpress to GOFO). Workspace-scoped Firestore collections support solo users and invite-gated Sign in with Apple households alike, while <code>@hono/zod-openapi</code> exports OpenAPI 3.1 directly into Apple's <code>swift-openapi-generator</code> so client and server models never drift.
+          A single TypeScript/Hono service on Cloud Run reads order and shipping emails directly via Gmail OAuth, extracts structured items with Vertex AI / Gemini, and routes domestic shipments through opt-in direct USPS, UPS, and FedEx APIs with adaptive polling while reserving Ship24 webhooks to stitch cross-border handoffs (like YunExpress to GOFO). Workspace-scoped Firestore collections support solo users and invite-gated Sign in with Apple households alike, while <code>@hono/zod-openapi</code> exports OpenAPI 3.1 directly into Apple's <code>swift-openapi-generator</code> so client and server models never drift.
         </p>
       </article>
 
       <article class="note">
         <h3>Native Apple Ecosystem</h3>
         <p>
-          Six XcodeGen targets built in SwiftUI with local SwiftData caching: the adaptive iOS, iPadOS, and macOS app (including a macOS menu bar popover with quick-add, Delivery Calendar with EventKit export, and an iOS VisionKit barcode label scanner), configurable AppIntent widgets and Live Activities sharing Keychain and App Group snapshots, plus an Apple Watch companion app and Smart Stack complications synced via <code>WatchConnectivity</code> through a zero-dependency <code>WatchShared</code> payload.
+          Six XcodeGen targets built in SwiftUI with local SwiftData caching and WCAG 2.1 AA contrast: the adaptive iOS, iPadOS, and macOS app (pull-to-refresh across touch and trackpad, non-blocking Undo toasts, macOS menu bar popover with quick-add, Delivery Calendar with EventKit export, and an iOS VisionKit barcode label scanner), configurable AppIntent widgets and Live Activities sharing Keychain and App Group snapshots, plus an Apple Watch companion app with urgency sections, handoff badges, and Smart Stack complications synced via <code>WatchConnectivity</code> through a zero-dependency <code>WatchShared</code> payload.
         </p>
       </article>
     </div>
