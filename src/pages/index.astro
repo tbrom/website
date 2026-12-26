@@ -6,8 +6,8 @@ import ProjectCard from "../components/ProjectCard.astro";
 import { profile } from "../data/profile";
 import { experience } from "../data/experience";
 import { publicProjects, unboxSummary } from "../data/projects";
-import unboxHomeDark from "../assets/unbox/home-dark.png";
-import unboxHomeLight from "../assets/unbox/home-light.png";
+import unboxHomeDark from "../assets/unbox/duo-home-dark.png";
+import unboxHomeLight from "../assets/unbox/duo-home-light.png";
 ---
 
 <BaseLayout
@@ -44,7 +44,7 @@ import unboxHomeLight from "../assets/unbox/home-light.png";
       <div class="phone-frame">
         <Image
           src={unboxHomeDark}
-          alt="Unbox iOS home screen in dark mode showing item-first deliveries and Today's Mail"
+          alt="Unbox home screen in dark mode, with today's delivery in an open cardboard box"
           widths={[168, 280, 340]}
           sizes="(max-width: 480px) 168px, 142px"
           class="img-dark"
@@ -54,7 +54,7 @@ import unboxHomeLight from "../assets/unbox/home-light.png";
         />
         <Image
           src={unboxHomeLight}
-          alt="Unbox iOS home screen in light mode showing item-first deliveries and Today's Mail"
+          alt="Unbox home screen in light mode, with today's delivery in an open cardboard box"
           widths={[168, 280, 340]}
           sizes="(max-width: 480px) 168px, 142px"
           class="img-light"

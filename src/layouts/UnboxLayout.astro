@@ -1,6 +1,8 @@
 ---
 import { Image } from "astro:assets";
 import "../styles/global.css";
+import "@fontsource/nunito/latin-800.css";
+import "@fontsource/nunito/latin-900.css";
 import ThemeToggle from "../components/ThemeToggle.astro";
 import iconDark from "../assets/unbox/icon-dark.png";
 import iconLight from "../assets/unbox/icon-light.png";
@@ -99,28 +101,28 @@ const ogImageUrl = new URL(ogImage, Astro.site ?? "https://tylorbrom.com").toStr
               aria-current={activeNav === "overview" ? "page" : undefined}
               href="/unbox/"
             >
-              OVERVIEW
+              Overview
             </a>
             <a
               class:list={["nav-link", activeNav === "engineering" && "active"]}
               aria-current={activeNav === "engineering" ? "page" : undefined}
               href="/unbox/engineering/"
             >
-              ENGINEERING
+              Engineering
             </a>
             <a
               class:list={["nav-link", activeNav === "privacy" && "active"]}
               aria-current={activeNav === "privacy" ? "page" : undefined}
               href="/unbox/privacy/"
             >
-              PRIVACY
+              Privacy
             </a>
             <a
               class:list={["nav-link", activeNav === "support" && "active"]}
               aria-current={activeNav === "support" ? "page" : undefined}
               href="/unbox/support/"
             >
-              SUPPORT
+              Support
             </a>
             <ThemeToggle />
           </nav>
@@ -154,41 +156,98 @@ const ogImageUrl = new URL(ogImage, Astro.site ?? "https://tylorbrom.com").toStr
 </html>
 
 <style is:global>
+  /* Colors from the app's UnboxStyle package. Cardboard is only used on boxes. */
   :root[data-brand="unbox"],
   :root[data-brand="unbox"][data-theme="dark"] {
-    --bg-canvas: #141210;
-    --bg-surface: #1c1917;
-    --bg-surface-hover: #24201c;
-    --border-subtle: #29231f;
-    --border-card: #342c26;
-    --border-strong: #493e36;
-    --text-primary: #f6f1eb;
-    --text-secondary: #b3a89e;
-    --text-muted: #988d82;
-    --accent: #e5a160;
-    --accent-soft: rgba(229, 161, 96, 0.14);
-    --device-border: #3c332c;
+    --bg-canvas: #0f1113;
+    --bg-surface: #1c1f22;
+    --bg-surface-hover: #2a2e32;
+    --pane: #17191c;
+    --border-subtle: rgba(255, 255, 255, 0.1);
+    --border-card: rgba(255, 255, 255, 0.12);
+    --border-strong: rgba(255, 255, 255, 0.3);
+    --text-primary: #f4f5f6;
+    --text-secondary: #a9afb6;
+    --text-muted: #a9afb6;
+    --accent: #5fd0b8;
+    --accent-soft: rgba(95, 208, 184, 0.14);
+    --control: #14806f;
+    --device-border: rgba(255, 255, 255, 0.14);
     --device-shadow: 0 18px 42px rgba(0, 0, 0, 0.44);
+
+    --font-heading: "Nunito", ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+    --container-max: 1080px;
   }
 
   :root[data-brand="unbox"][data-theme="light"] {
-    --bg-canvas: #fcfaf7;
-    --bg-surface: #f5f0e8;
-    --bg-surface-hover: #ede5d8;
-    --border-subtle: #e8dfd3;
-    --border-card: #dfd3c3;
-    --border-strong: #cbbba6;
-    --text-primary: #1a1613;
-    --text-secondary: #4e463e;
-    --text-muted: #665c52;
-    --accent: #9c4a0a;
-    --accent-soft: rgba(156, 74, 10, 0.09);
-    --device-border: rgba(26, 22, 19, 0.14);
-    --device-shadow: 0 14px 32px rgba(26, 22, 19, 0.1);
+    --bg-canvas: #eff2f4;
+    --bg-surface: #ffffff;
+    --bg-surface-hover: #e6eaed;
+    --pane: #e3e8eb;
+    --border-subtle: rgba(22, 25, 29, 0.1);
+    --border-card: rgba(22, 25, 29, 0.1);
+    --border-strong: rgba(22, 25, 29, 0.3);
+    --text-primary: #16191d;
+    --text-secondary: #59616a;
+    --text-muted: #59616a;
+    --accent: #0a7566;
+    --accent-soft: rgba(10, 117, 102, 0.1);
+    --control: #0a7566;
+    --device-border: rgba(22, 25, 29, 0.14);
+    --device-shadow: 0 14px 32px rgba(22, 25, 29, 0.14);
+  }
+
+  :root[data-brand="unbox"] :is(h1, h2) {
+    font-weight: 900;
+    letter-spacing: -0.02em;
   }
 </style>
 
 <style>
+  .site-header {
+    padding-block: 1.25rem 0.75rem;
+  }
+
+  .topbar {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .nav :global(.theme-toggle) {
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    min-height: 36px;
+    padding-inline: 0.8rem;
+  }
+
+  .nav :global(.toggle-label) {
+    display: inline-block;
+    text-transform: lowercase;
+  }
+
+  .nav :global(.toggle-label)::first-letter {
+    text-transform: uppercase;
+  }
+
+  .nav-link {
+    font-family: var(--font-body);
+    font-size: 0.92rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    padding-block: 0.6rem;
+  }
+
+  .nav-link.active {
+    color: var(--text-primary);
+  }
+
+  .footer-inner {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+  }
+
   .brand-cluster {
     display: inline-flex;
     align-items: center;
@@ -201,8 +260,8 @@ const ogImageUrl = new URL(ogImage, Astro.site ?? "https://tylorbrom.com").toStr
     align-items: center;
     gap: 0.55rem;
     font-family: var(--font-heading);
-    font-size: 1rem;
-    font-weight: 600;
+    font-size: 1.2rem;
+    font-weight: 900;
     letter-spacing: -0.02em;
     color: var(--text-primary);
     white-space: nowrap;
@@ -231,8 +290,7 @@ const ogImageUrl = new URL(ogImage, Astro.site ?? "https://tylorbrom.com").toStr
   }
 
   .byline-link {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: 0.9rem;
     color: var(--text-muted);
     transition: color 0.15s ease;
     white-space: nowrap;
@@ -255,6 +313,17 @@ const ogImageUrl = new URL(ogImage, Astro.site ?? "https://tylorbrom.com").toStr
   }
 
   @media (max-width: 680px) {
+    .topbar {
+      position: relative;
+      gap: 0.35rem 1rem;
+    }
+
+    .nav :global(.theme-toggle) {
+      position: absolute;
+      top: -4px;
+      right: 0;
+    }
+
     .footer-links {
       flex-wrap: wrap;
       gap: 0.65rem 1.1rem;
