@@ -23,7 +23,8 @@ import widgetMailLight from "../../assets/unbox/widget-mail-light.png";
 import widgetMailDark from "../../assets/unbox/widget-mail-dark.png";
 import liveActivity from "../../assets/unbox/live-activity.png";
 import dynamicIsland from "../../assets/unbox/dynamic-island.png";
-import unfolded from "../../assets/unbox/duo-unfolded.png";
+import unfoldedLight from "../../assets/unbox/duo-unfolded-light.png";
+import unfoldedDark from "../../assets/unbox/duo-unfolded-dark.png";
 import menubarLight from "../../assets/unbox/menubar-light.png";
 import menubarDark from "../../assets/unbox/menubar-dark.png";
 ---
@@ -50,7 +51,7 @@ import menubarDark from "../../assets/unbox/menubar-dark.png";
             light={macLight}
             dark={macDark}
             alt="Unbox on a Mac: the order list beside a keyboard in an open box, arriving today"
-            widths={[480, 720, 900]}
+            widths={[480, 900, 1400]}
             sizes="(max-width: 720px) 80vw, 690px"
             eager
           />
@@ -60,7 +61,7 @@ import menubarDark from "../../assets/unbox/menubar-dark.png";
             light={homeLight}
             dark={homeDark}
             alt="Unbox on a closed iPhone Duo: today's delivery in an open box, three letters, and two orders on the way"
-            widths={[260, 400, 560]}
+            widths={[260, 400, 560, 840]}
             sizes="(max-width: 720px) 220px, 270px"
             eager
           />
@@ -75,7 +76,7 @@ import menubarDark from "../../assets/unbox/menubar-dark.png";
           Unbox reads the order emails in your Gmail and shows the keyboard, the headphones and the kettle, not a list of tracking codes. Split boxes, carrier changes and today's USPS mail are all in the same place.
         </p>
         <div class="box-actions">
-          <a class="btn-ink" href="#look">See how it works</a>
+          <a class="btn-ink" href="#demo">Watch the walkthrough</a>
           <a class="link-ink" href="/unbox/engineering/">Read the engineering case study</a>
         </div>
       </div>
@@ -103,7 +104,7 @@ import menubarDark from "../../assets/unbox/menubar-dark.png";
             light={sealedLight}
             dark={sealedDark}
             alt="A closed, taped box for headphones arriving tomorrow, with a note that someone must sign"
-            widths={[240, 360, 560]}
+            widths={[240, 360, 560, 840]}
             sizes="(max-width: 860px) 44vw, 280px"
           />
         </div>
@@ -115,7 +116,7 @@ import menubarDark from "../../assets/unbox/menubar-dark.png";
             light={todayLight}
             dark={todayDark}
             alt="An open box holding a keyboard that is out for delivery today, above a map of its route"
-            widths={[240, 360, 560]}
+            widths={[240, 360, 560, 840]}
             sizes="(max-width: 860px) 44vw, 280px"
           />
         </div>
@@ -131,7 +132,7 @@ import menubarDark from "../../assets/unbox/menubar-dark.png";
           light={stopsLight}
           dark={stopsDark}
           alt="The keyboard's stops, from Shenzhen through customs in Los Angeles to Austin, including the change from YunExpress to GOFO"
-          widths={[340, 520, 689]}
+          widths={[340, 520, 1070]}
           sizes="(max-width: 860px) 90vw, 430px"
         />
       </div>
@@ -140,7 +141,7 @@ import menubarDark from "../../assets/unbox/menubar-dark.png";
           light={numbersLight}
           dark={numbersDark}
           alt="Two tracking numbers: YunExpress until Los Angeles, and GOFO to your door"
-          widths={[340, 520, 689]}
+          widths={[340, 520, 1070]}
           sizes="(max-width: 860px) 90vw, 430px"
         />
       </div>
@@ -167,10 +168,39 @@ import menubarDark from "../../assets/unbox/menubar-dark.png";
           light={mailLight}
           dark={mailDark}
           alt="The Mail screen with scans of a water bill and an insurance letter, both labeled For Alex"
-          widths={[280, 420, 640]}
+          widths={[280, 420, 640, 960]}
           sizes="(max-width: 860px) 70vw, 320px"
         />
       </div>
+    </div>
+  </section>
+
+  <section id="demo" class="band split flip" aria-labelledby="demo-heading">
+    <div class="phones phones-one">
+      <div class="device">
+        {
+          (["dark", "light"] as const).map((theme) => (
+            <video
+              class={`img-${theme}`}
+              controls
+              playsinline
+              muted
+              width="700"
+              height="1018"
+              preload="none"
+              poster={`/media/unbox-walkthrough-${theme}.jpg`}
+              src={`/media/unbox-walkthrough-${theme}.mp4`}
+              aria-label="Silent recording of Unbox on a closed iPhone Duo"
+            />
+          ))
+        }
+      </div>
+    </div>
+    <div class="copy">
+      <h2 id="demo-heading">See it in motion</h2>
+      <p>
+        A silent, 37-second tour with made-up orders. It opens today's keyboard and follows it back to Shenzhen, checks the headphones someone has to sign for, reads the day's letters and ends with the notifications.
+      </p>
     </div>
   </section>
 
@@ -187,7 +217,7 @@ import menubarDark from "../../assets/unbox/menubar-dark.png";
           light={widgetLargeLight}
           dark={widgetLargeDark}
           alt="Large Deliveries widget: a keyboard arriving today in an open box, then orders for tomorrow and Monday"
-          widths={[360, 560, 779]}
+          widths={[360, 560, 1040]}
           sizes="(max-width: 860px) 92vw, 520px"
         />
       </div>
@@ -204,7 +234,7 @@ import menubarDark from "../../assets/unbox/menubar-dark.png";
           <ThemeShot
             light={liveActivity}
             alt="Live Activity on the Lock Screen: the keyboard in its box, arriving today"
-            widths={[360, 560, 834]}
+            widths={[360, 560, 1110]}
             sizes="(max-width: 860px) 92vw, 440px"
           />
         </div>
@@ -213,7 +243,7 @@ import menubarDark from "../../assets/unbox/menubar-dark.png";
             light={widgetMailLight}
             dark={widgetMailDark}
             alt="Medium Mail widget: three letters today and who sent them"
-            widths={[360, 560, 779]}
+            widths={[360, 560, 1040]}
             sizes="(max-width: 860px) 92vw, 440px"
           />
         </div>
@@ -232,9 +262,10 @@ import menubarDark from "../../assets/unbox/menubar-dark.png";
       <figure>
         <div class="device device-wide">
           <ThemeShot
-            light={unfolded}
+            light={unfoldedLight}
+            dark={unfoldedDark}
             alt="Unbox on an open iPhone Duo: the order list on the left, the open box and its route on the right"
-            widths={[480, 720, 900]}
+            widths={[480, 900, 1400]}
             sizes="(max-width: 860px) 92vw, 680px"
           />
         </div>
@@ -406,6 +437,12 @@ import menubarDark from "../../assets/unbox/menubar-dark.png";
   }
 
   .device :global(img) {
+    border-radius: 28px;
+  }
+
+  .device video {
+    width: 100%;
+    height: auto;
     border-radius: 28px;
   }
 
