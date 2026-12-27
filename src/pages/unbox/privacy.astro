@@ -10,8 +10,8 @@ import UnboxLayout from "../../layouts/UnboxLayout.astro";
   <a class="back-link" href="/unbox/">← Back to Unbox overview</a>
 
   <header class="doc-header">
-    <p class="eyebrow">PRIVACY POLICY · UPDATED DECEMBER 2026</p>
-    <h1>Built for personal &amp; household tracking—never for ad profiling.</h1>
+    <p class="doc-updated">Updated December 2026</p>
+    <h1>Built for personal and household tracking, not ads.</h1>
     <p class="doc-lead">
       Unbox is a private, invite-only Apple app built by Tylor Brom. It contains no advertising SDKs, no third-party behavioral analytics, and no data broker sharing. You control every connected inbox and can delete your account and stored data at any time.
     </p>
@@ -43,13 +43,13 @@ import UnboxLayout from "../../layouts/UnboxLayout.astro";
           <strong>Workspace-scoped storage:</strong> Orders, tracking events, USPS mail digests, and notification history are stored in Google Cloud Firestore scoped strictly to your authenticated personal or household workspace.
         </li>
         <li>
-          <strong>Encrypted OAuth tokens:</strong> Per-user Gmail refresh tokens are encrypted at rest with AES-256-GCM using keys managed in Google Cloud Secret Manager. Session bearer tokens are stored hashed—never in plaintext.
+          <strong>Encrypted OAuth tokens:</strong> Per-user Gmail refresh tokens are encrypted at rest with AES-256-GCM using keys managed in Google Cloud Secret Manager. Session bearer tokens are stored hashed, never in plaintext.
         </li>
         <li>
           <strong>Structured email &amp; mail scan extraction:</strong> Matched shipping emails and USPS Informed Delivery envelope scan images are processed through Google Cloud Vertex AI / Gemini to extract item names, merchants, order numbers, tracking codes, mail senders, and household recipients. Vertex AI API calls are not used to train foundation models.
         </li>
         <li>
-          <strong>Carrier tracking requests:</strong> Direct carrier APIs (USPS, UPS, FedEx) and Ship24 handoff lookups receive only tracking numbers and carrier codes—never your email body, merchant receipt, or order total.
+          <strong>Carrier tracking requests:</strong> Direct carrier APIs (USPS, UPS, FedEx) and Ship24 handoff lookups receive only tracking numbers and carrier codes. They never receive your email body, merchant receipt, or order total.
         </li>
       </ul>
     </section>
@@ -57,7 +57,7 @@ import UnboxLayout from "../../layouts/UnboxLayout.astro";
     <section class="doc-section">
       <h2>3. Household Workspaces</h2>
       <p>
-        If you join an invite-gated household workspace, orders and USPS mail digests synced to that household are visible to members of the same household. Each member connects and revokes their own Gmail OAuth token independently—disconnecting one member's inbox never affects another member's account.
+        If you join an invite-gated household workspace, orders and USPS mail digests synced to that household are visible to members of the same household. Each member connects and revokes their own Gmail OAuth token independently. Disconnecting one member's inbox never affects another member's account.
       </p>
     </section>
 
@@ -119,11 +119,15 @@ import UnboxLayout from "../../layouts/UnboxLayout.astro";
     margin-bottom: 2.5rem;
   }
 
+  .doc-updated {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 0.55rem;
+  }
+
   .doc-header h1 {
     font-size: clamp(1.7rem, 3vw, 2.15rem);
-    font-weight: 600;
     line-height: 1.18;
-    margin-top: 0.65rem;
     margin-bottom: 0.85rem;
   }
 

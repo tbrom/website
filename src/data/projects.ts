@@ -10,7 +10,7 @@ export const unboxSummary = {
   kicker: "RECENT BUILD · 2026",
   name: "Unbox",
   shortDescription:
-    "Native package tracker across iPhone, iPad, Mac, and Apple Watch—pulling orders from Gmail and stitching carrier handoffs into one timeline.",
+    "Native package tracker for iPhone, iPad, Mac, and Apple Watch. Pulls orders from Gmail and stitches carrier handoffs into one timeline.",
   ctaLabel: "Explore Unbox →",
   href: "/unbox/",
   platforms: "iOS · iPadOS · macOS · watchOS",

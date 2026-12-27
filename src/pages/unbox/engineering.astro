@@ -22,10 +22,9 @@ import mailDark from "../../assets/unbox/duo-mail-dark.png";
 
   <section class="cs-header" aria-label="Unbox engineering summary">
     <div class="cs-intro">
-      <p class="eyebrow">ENGINEERING CASE STUDY · PRIVATE PROJECT</p>
       <h1>One Cloud Run service, six native Apple targets, and a generated OpenAPI 3.1 contract.</h1>
       <p class="cs-lead">
-        Unbox turns unstructured Gmail order receipts and USPS Informed Delivery digests into a unified, workspace-scoped delivery feed—combining direct carrier APIs, cross-border leg stitching, and native SwiftUI clients across iPhone, iPad, Mac, and Apple Watch.
+        Unbox turns Gmail order receipts and USPS Informed Delivery digests into a single delivery feed per workspace. It combines direct carrier APIs, cross-border leg stitching, and native SwiftUI apps for iPhone, iPad, Mac, and Apple Watch.
       </p>
     </div>
 
@@ -60,28 +59,28 @@ import mailDark from "../../assets/unbox/duo-mail-dark.png";
       <article class="note">
         <h3>Backend &amp; Contract</h3>
         <p>
-          A single TypeScript/Hono service on Cloud Run reads order and shipping emails directly via Gmail OAuth, extracts structured items with Vertex AI / Gemini, and routes domestic shipments through opt-in direct USPS, UPS, and FedEx APIs with adaptive polling while reserving Ship24 webhooks to stitch cross-border handoffs (like YunExpress to GOFO). Workspace-scoped Firestore collections support solo users and invite-gated Sign in with Apple households alike, while <code>@hono/zod-openapi</code> exports OpenAPI 3.1 directly into Apple's <code>swift-openapi-generator</code> so client and server models never drift.
+          A single TypeScript and Hono service on Cloud Run reads order and shipping emails via Gmail OAuth and pulls structured item data with Vertex AI / Gemini. Domestic shipments go to direct USPS, UPS, and FedEx APIs, while Ship24 webhooks stitch cross-border handoffs like YunExpress to GOFO. Firestore scopes every collection to a personal or invite-gated household workspace. <code>@hono/zod-openapi</code> exports OpenAPI 3.1 directly into Apple's <code>swift-openapi-generator</code>, so client and server models stay in sync.
         </p>
       </article>
 
       <article class="note">
         <h3>Native Apple Ecosystem</h3>
         <p>
-          Six XcodeGen targets built in SwiftUI with local SwiftData caching and WCAG 2.1 AA contrast: the adaptive iOS, iPadOS, and macOS app (pull-to-refresh across touch and trackpad, non-blocking Undo toasts, macOS menu bar popover with quick-add, Delivery Calendar with EventKit export, and an iOS VisionKit barcode label scanner), configurable AppIntent widgets and Live Activities sharing Keychain and App Group snapshots, plus an Apple Watch companion app with urgency sections, handoff badges, and Smart Stack complications synced via <code>WatchConnectivity</code> through a zero-dependency <code>WatchShared</code> payload.
+          Six XcodeGen targets share SwiftUI views, local SwiftData caching, and WCAG 2.1 AA contrast. The iOS, iPadOS, and macOS app includes pull-to-refresh across touch and trackpad, Undo toasts, a Mac menu bar popover with quick-add, a Delivery Calendar with EventKit export, and an iOS VisionKit barcode scanner. AppIntent widgets and Live Activities share snapshots over Keychain and App Group storage, while the Apple Watch app and Smart Stack complications sync via <code>WatchConnectivity</code> using a zero-dependency <code>WatchShared</code> payload.
         </p>
       </article>
 
       <article class="note">
         <h3>Hybrid Tracking Router</h3>
         <p>
-          Rather than burning third-party webhook credits on every domestic box, a provider router inspects carrier eligibility and credentials at sync time. Domestic USPS v3, UPS v1, and FedEx v1 shipments poll on an adaptive cadence (15 minutes out for delivery, hourly in transit, 4 hours pre-transit) with per-carrier rate-limit isolation, while international and hybrid handoff carriers stay on Ship24 webhooks automatically.
+          Instead of spending third-party webhook credits on every domestic box, a provider router checks carrier eligibility and credentials at sync time. Domestic USPS v3, UPS v1, and FedEx v1 shipments poll on an adaptive schedule (15 minutes out for delivery, hourly in transit, 4 hours pre-transit) with per-carrier rate-limit isolation. International and handoff carriers stay on Ship24 webhooks automatically.
         </p>
       </article>
 
       <article class="note">
         <h3>Security &amp; Privacy Boundaries</h3>
         <p>
-          Sign in with Apple identity tokens are verified server-side against Apple's JWKS, session bearer tokens are stored hashed in Firestore and held in device-local Keychain access groups, and per-user Gmail refresh tokens are encrypted at rest with AES-256-GCM. Sensitive order titles and mail senders are marked <code>.privacySensitive()</code> across Lock Screen surfaces.{" "}
+          Sign in with Apple tokens are verified server-side against Apple's JWKS. Session bearer tokens are hashed in Firestore and stored in device-local Keychain access groups, and Gmail refresh tokens are encrypted at rest with AES-256-GCM. Order titles and mail senders are marked <code>.privacySensitive()</code> on Lock Screen surfaces.{" "}
           <a class="inline-link" href="/unbox/privacy/">Full privacy details →</a>
         </p>
       </article>
@@ -178,9 +177,7 @@ import mailDark from "../../assets/unbox/duo-mail-dark.png";
 
   .cs-intro h1 {
     font-size: clamp(1.7rem, 3.1vw, 2.15rem);
-    font-weight: 500;
     line-height: 1.18;
-    margin-top: 0.7rem;
     margin-bottom: 0.9rem;
   }
 
