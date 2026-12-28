@@ -11,14 +11,16 @@ import unboxHomeLight from "../assets/unbox/duo-home-light.png";
 ---
 
 <BaseLayout
-  title="Tylor Brom — Software Engineer"
-  description="Software Engineer at Equifax in St. Louis. Enterprise systems architecture, practical AI workflows, and native Apple software."
+  title="Tylor Brom — Frontend Architect"
+  description="Frontend architect in St. Louis. React and TypeScript for booking, support and case workflows, plus native Apple software."
   activeNav="overview"
 >
   <section class="hero" aria-label="Introduction">
     <div class="hero-copy">
       <h1 class="headline">{profile.headline}</h1>
       <p class="bio">{profile.bio}</p>
+
+      <a class="work-link" href="/work/">Read the frontend case studies →</a>
 
       <div class="contact-row">
         <a
@@ -107,6 +109,7 @@ import unboxHomeLight from "../assets/unbox/duo-home-light.png";
     font-weight: 600;
     line-height: 1.1;
     margin-top: 0;
+    text-wrap: balance;
     margin-bottom: 1rem;
   }
 
@@ -115,6 +118,16 @@ import unboxHomeLight from "../assets/unbox/duo-home-light.png";
     color: var(--text-secondary);
     max-width: 48ch;
     margin-bottom: 1.5rem;
+  }
+
+  .work-link {
+    display: inline-block;
+    margin-bottom: 1.6rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--accent);
+    border-bottom: 1px solid var(--accent);
+    padding-bottom: 2px;
   }
 
   .contact-row {
@@ -206,7 +219,7 @@ import unboxHomeLight from "../assets/unbox/duo-home-light.png";
 
   .code-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
     gap: 1rem;
   }
 

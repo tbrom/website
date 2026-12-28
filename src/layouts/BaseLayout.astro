@@ -6,7 +6,7 @@ import { profile } from "../data/profile";
 interface Props {
   title: string;
   description: string;
-  activeNav?: "overview" | "unbox";
+  activeNav?: "overview" | "work" | "unbox";
   ogImage?: string;
   noindex?: boolean;
 }
@@ -71,6 +71,13 @@ const ogImageUrl = new URL(ogImage, Astro.site ?? "https://tylorbrom.com").toStr
             <span>Tylor Brom</span>
           </a>
           <nav class="nav" aria-label="Primary">
+            <a
+              class:list={["nav-link", activeNav === "work" && "active"]}
+              aria-current={activeNav === "work" ? "page" : undefined}
+              href="/work/"
+            >
+              WORK
+            </a>
             <a class="nav-link" href="/#experience">EXPERIENCE</a>
             <a class="nav-link" href="/#code">CODE</a>
             <span class="nav-divider" aria-hidden="true"></span>

@@ -12,8 +12,10 @@ export const experience: ExperienceItem[] = [
   {
     period: "2026 — Present",
     org: "Equifax",
-    role: "Software Engineer",
+    role: "Senior AI Engineer",
     current: true,
+    summary:
+      "Builds case workflows in Next.js, React and TypeScript, sets up component testing, and connects those screens to Python agents and Java services.",
   },
   {
     period: "2025 — 2026",
@@ -21,29 +23,29 @@ export const experience: ExperienceItem[] = [
     role: "Technical Lead",
     context: "via CGI",
     summary:
-      "Built an AWS Kiro and Jira-grounded agentic SDLC with steering frameworks that pulled delivery forward by four weeks with zero post-release defects.",
+      "Led the landing page, payment step and a new ancillary product in the overhaul of the customer booking flow. The landing page launched with zero post-release defects.",
   },
   {
     period: "2022 — 2025",
     org: "Best Buy",
-    role: "Software Architect",
+    role: "Technical Lead and Architect",
     context: "via CGI",
     summary:
-      "Designed a React micro-frontend host and Pub/Sub event governance across five teams, cutting deployment timelines from seven days to under 60 minutes.",
+      "Designed the React micro-frontend host that five domain teams shipped to independently, and cut deployments from seven days to under 60 minutes.",
   },
   {
     period: "2017 — 2022",
     org: "Bayer Crop Science",
-    role: "Technical Lead",
+    role: "Engineer, then Technical Lead",
     context: "via CGI",
     summary:
-      "Architected a SOX-compliant serverless rebate platform on AWS Lambda (90% faster deploy cycles) and led a five-engineer team building global order KPI dashboards.",
+      "Built a SOX-compliant rebate application in React and AWS Lambda, then led five engineers building a global order KPI dashboard.",
   },
   {
     period: "2014 — 2017",
-    org: "Earlier Experience",
+    org: "Integrated Information Systems",
     role: "Web Application Developer",
     summary:
-      "Built enterprise ERP workflows and responsive web interfaces for manufacturing systems.",
+      "One of two developers on an MRP/ERP platform for manufacturers.",
   },
 ];
