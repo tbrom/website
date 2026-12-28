@@ -1,0 +1,250 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const domains = [1, 2, 3, 4, 5];
+---
+
+<BaseLayout
+  title="Frontend case studies · Tylor Brom"
+  description="How five teams shipped into one React workbench at Best Buy, and how a booking team at Southwest Airlines kept working when its APIs were down."
+  activeNav="work"
+>
+  <header class="intro">
+    <h1>Two frontends that had to keep moving</h1>
+    <p>
+      One was shared by five teams. The other depended on services it didn't control. Both needed
+      architecture that let people ship without waiting on each other.
+    </p>
+  </header>
+
+  <article class="study" aria-labelledby="best-buy">
+    <p class="where">Best Buy · Technical Lead and Architect · 2022 to 2025</p>
+    <h2 id="best-buy">Five teams, one screen, separate releases</h2>
+    <p>
+      Support agents were switching between separate legacy tools to resolve one customer's problem.
+      The new workbench had to feel like a single product, while five domain teams (more than 30
+      engineers) each built and released their own part of it.
+    </p>
+
+    <figure>
+      <div class="diagram">
+        <div class="layer host">
+          <strong>React host</strong>
+          <span>One application for the support agent</span>
+        </div>
+        <ul class="domains">
+          {domains.map((n) => <li><strong>Domain {n}</strong><span>own release</span></li>)}
+        </ul>
+        <div class="layer events">
+          <strong>Publish and subscribe</strong>
+          <span>Domains communicate through events</span>
+        </div>
+        <div class="layer">
+          <strong>One GraphQL schema</strong>
+          <span>Subgraphs over the enterprise APIs</span>
+        </div>
+      </div>
+      <figcaption>The host owns the page. Each domain owns what happens inside its part.</figcaption>
+    </figure>
+
+    <div class="decisions">
+      <section>
+        <h3>Events between domains</h3>
+        <p>
+          Micro-frontends talk through a publisher-subscriber layer. A team can change its own code
+          without coordinating a release with the other four.
+        </p>
+      </section>
+      <section>
+        <h3>One way to get data</h3>
+        <p>
+          GraphQL subgraphs put the enterprise APIs behind a single schema, so each team didn't have
+          to build its own integration.
+        </p>
+      </section>
+      <section>
+        <h3>A shared path to production</h3>
+        <p>
+          Reusable GitHub Actions workflows gave every team the same release process, and shared
+          standards kept the work consistent across them.
+        </p>
+      </section>
+    </div>
+
+    <p class="result"><strong>7 days to under 60 minutes</strong> to deploy a change.</p>
+  </article>
+
+  <article class="study" aria-labelledby="southwest">
+    <p class="where">Southwest Airlines · Technical Lead · 2025 to 2026</p>
+    <h2 id="southwest">A booking team that didn't wait on its APIs</h2>
+    <p>
+      We were rebuilding the customer booking flow to be responsive and mobile-first. I led the
+      landing page, the payment step and a new ancillary product. Each step of a booking depends on
+      the ones before it, and on services other teams run. When one was down in a test environment,
+      developers couldn't build and testers couldn't verify.
+    </p>
+
+    <figure>
+      <ol class="flow">
+        <li><strong>Record</strong><span>Walk through a booking scenario once while the services are up</span></li>
+        <li><strong>Save</strong><span>Keep the API responses together with the browser's session state</span></li>
+        <li><strong>Replay</strong><span>Reopen the same scenario later, whether or not the services respond</span></li>
+      </ol>
+      <figcaption>The Chrome extension I led for the team.</figcaption>
+    </figure>
+
+    <p>
+      The flow keeps state in session storage as well as in API responses, so the extension captured
+      both. It ran entirely in the browser, with no new service to deploy, and it was built for
+      analysts and testers as well as developers.
+    </p>
+
+    <p class="result"><strong>Zero post-release defects</strong> on the booking landing page.</p>
+  </article>
+</BaseLayout>
+
+<style>
+  .intro h1 {
+    font-size: clamp(2rem, 4.4vw, 2.9rem);
+    font-weight: 600;
+    line-height: 1.1;
+    max-width: 20ch;
+    text-wrap: balance;
+  }
+
+  .intro p {
+    margin-top: 1rem;
+    max-width: 58ch;
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+  }
+
+  .study {
+    margin-top: 3.5rem;
+    padding-top: 2.25rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .study > p {
+    max-width: 66ch;
+    color: var(--text-secondary);
+  }
+
+  .study h2 {
+    font-size: clamp(1.45rem, 3vw, 1.9rem);
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: 0.9rem;
+    text-wrap: balance;
+  }
+
+  .study .where {
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+
+  figure {
+    margin: 2rem 0;
+  }
+
+  figcaption {
+    margin-top: 0.8rem;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+  }
+
+  .diagram {
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .layer,
+  .domains li,
+  .flow li {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-card);
+    border-radius: 10px;
+    padding: 0.9rem 1.1rem;
+  }
+
+  .layer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.15rem 1rem;
+  }
+
+  .layer span,
+  .domains span,
+  .flow span {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+  }
+
+  .events {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .domains,
+  .flow {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .domains {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .flow {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .domains li,
+  .flow li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .decisions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.75rem;
+  }
+
+  .decisions h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+  }
+
+  .decisions p {
+    font-size: 0.93rem;
+    color: var(--text-secondary);
+  }
+
+  .study .result {
+    margin-top: 2rem;
+    font-size: 1.05rem;
+  }
+
+  .result strong {
+    color: var(--text-primary);
+  }
+
+  @media (max-width: 720px) {
+    .decisions,
+    .flow {
+      grid-template-columns: 1fr;
+    }
+
+    .domains {
+      grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+    }
+  }
+</style>

@@ -21,19 +21,11 @@ export const unboxSummary = {
 
 export const publicProjects: ProjectItem[] = [
   {
-    name: "Sentinel-SDLC",
-    repoSlug: "pr-compliance-agent",
-    url: "https://github.com/tbrom/pr-compliance-agent",
-    description:
-      "Autonomous multi-agent Pull Request compliance gate combining deterministic secret and PII checks with semantic review grounded in Jira tickets via MCP.",
-    stack: "Python · LangGraph · Java · LangChain4j · Cloud Run",
-  },
-  {
     name: "Show-Me Assistant",
     repoSlug: "mo-dmv-bot",
     url: "https://github.com/tbrom/mo-dmv-bot",
     description:
-      "Missouri DMV assistant grounded live against dor.mo.gov so registration rules and county inspection edge cases don't go stale.",
-    stack: "React 19 · Node/Express · Gemini 2.5 Flash · Vitest",
+      "Missouri DMV assistant that checks dor.mo.gov before it answers. The conversation is a typed state machine, so failed requests can be retried without losing the question.",
+    stack: "React 19 · TypeScript · Express · Gemini · Vitest",
   },
 ];
