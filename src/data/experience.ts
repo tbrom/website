@@ -11,11 +11,11 @@ export interface ExperienceItem {
 export const experience: ExperienceItem[] = [
   {
     period: "2026 — Present",
-    org: "Equifax",
-    role: "Senior AI Engineer",
+    org: "Equifax Workforce Solutions",
+    role: "Senior Software Engineer",
     current: true,
     summary:
-      "Builds case workflows in Next.js, React and TypeScript, sets up component testing, and connects those screens to Python agents and Java services.",
+      "Own end-to-end integration for a core domain within an agent-assisted platform spanning 20+ repos, connecting Next.js and TypeScript interfaces to Java/Spring gRPC services, PostgreSQL, GCP Pub/Sub, and Python/LangGraph agents via MCP and A2A. Built fail-closed guardrails, PII redaction, offline Storybook and Playwright CI gates, and shared AI engineering skills.",
   },
   {
     period: "2025 — 2026",
@@ -23,7 +23,7 @@ export const experience: ExperienceItem[] = [
     role: "Technical Lead",
     context: "via CGI",
     summary:
-      "Led the landing page, payment step and a new ancillary product in the overhaul of the customer booking flow. The landing page launched with zero post-release defects.",
+      "Led the booking landing page (zero post-release defects) and payment step in the booking overhaul, built an API replay Chrome extension for upstream outages, and later delivered Priority Boarding four weeks early with a spec-driven AI workflow.",
   },
   {
     period: "2022 — 2025",

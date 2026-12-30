@@ -5,21 +5,110 @@ const domains = [1, 2, 3, 4, 5];
 ---
 
 <BaseLayout
-  title="Frontend case studies · Tylor Brom"
-  description="How five teams shipped into one React workbench at Best Buy, and how a booking team at Southwest Airlines kept working when its APIs were down."
+  title="Architecture case studies · Tylor Brom"
+  description="How I connected a UI, microservices, and AI agents with fail-closed guardrails at Equifax, kept Southwest's booking team shipping through API outages, and unified five teams at Best Buy."
   activeNav="work"
 >
   <header class="intro">
-    <h1>Two frontends that had to keep moving</h1>
+    <h1>Case studies</h1>
     <p>
-      One was shared by five teams. The other depended on services it didn't control. Both needed
-      architecture that let people ship without waiting on each other.
+      Architecture notes from three recent enterprise projects across Equifax, Southwest Airlines,
+      and Best Buy.
     </p>
   </header>
 
+  <article class="study" aria-labelledby="equifax">
+    <p class="where">Equifax Workforce Solutions · Senior Software Engineer · 2026 to Present</p>
+    <h2 id="equifax">Putting guardrails around agent-assisted workflows</h2>
+    <p>
+      In a regulated platform spanning more than 20 repositories, an AI workflow can't be a black
+      box. Users need responsive, predictable interfaces, deterministic services need to own core
+      state, and any unsafe or uncertain model output has to fail closed.
+    </p>
+
+    <figure>
+      <div class="diagram">
+        <div class="layer host">
+          <strong>Next.js, React &amp; TypeScript UI</strong>
+          <span>Figma-aligned workflows and conversational AI interfaces</span>
+        </div>
+        <ul class="split">
+          <li><strong>MCP &amp; A2A</strong><span>Typed agent-to-tool and agent-to-agent connections</span></li>
+          <li><strong>gRPC &amp; GCP Pub/Sub</strong><span>Protobuf contracts and ordered domain events</span></li>
+        </ul>
+        <div class="layer events">
+          <strong>Fail-closed safety boundaries</strong>
+          <span>Input/output guardrails, PII redaction, and human-in-command fallbacks</span>
+        </div>
+        <ul class="split">
+          <li><strong>Python &amp; LangGraph agents</strong><span>Multi-agent orchestration across services</span></li>
+          <li><strong>Java / Spring services</strong><span>PostgreSQL (Flyway) and deterministic rules</span></li>
+        </ul>
+      </div>
+      <figcaption>Deterministic services own core state. Agents assist inside fail-closed boundaries.</figcaption>
+    </figure>
+
+    <div class="decisions">
+      <section>
+        <h3>Deterministic code first</h3>
+        <p>
+          Core state and predictable rules stay in Java/Spring microservices backed by PostgreSQL.
+          Agents handle open-ended synthesis inside fail-closed boundaries, falling back to human
+          review when safety or confidence checks don't pass.
+        </p>
+      </section>
+      <section>
+        <h3>Test AI interfaces without live models</h3>
+        <p>
+          Storybook with offline harnesses lets engineers build and review conversational UIs
+          deterministically, backed by unit tests, Playwright CI gates, and nightly regression
+          suites.
+        </p>
+      </section>
+      <section>
+        <h3>Shared standards across 20+ repos</h3>
+        <p>
+          Reusable AI engineering skills for Claude Code and GitHub Copilot, cross-stack PR reviews,
+          Kubernetes/ArgoCD/Terraform pipelines, and automated security checks keep delivery
+          consistent across stacks.
+        </p>
+      </section>
+    </div>
+
+    <p class="result"><strong>End-to-end ownership of a core workflow domain</strong> across UI, services, and agents in a 20+ repo platform.</p>
+  </article>
+
+  <article class="study" aria-labelledby="southwest">
+    <p class="where">Southwest Airlines · Technical Lead · 2025 to 2026</p>
+    <h2 id="southwest">Unblocking booking development during upstream API outages</h2>
+    <p>
+      We were rebuilding the customer booking flow to be responsive and mobile-first, starting with
+      the landing page and payment step. Each step of a booking depends on the ones before it, and
+      on services other teams run. When one was down in a test environment, developers couldn't
+      build and testers couldn't verify.
+    </p>
+
+    <figure>
+      <ol class="flow">
+        <li><strong>Record</strong><span>Walk through a booking scenario once while the services are up</span></li>
+        <li><strong>Save</strong><span>Keep the API responses together with the browser's session state</span></li>
+        <li><strong>Replay</strong><span>Reopen the same scenario later, whether or not the services respond</span></li>
+      </ol>
+      <figcaption>The Chrome extension I led for the team.</figcaption>
+    </figure>
+
+    <p>
+      The flow keeps state in session storage as well as in API responses, so the extension captured
+      both. It ran entirely in the browser, with no new service to deploy, and it was built for
+      analysts and testers as well as developers.
+    </p>
+
+    <p class="result"><strong>Zero post-release defects</strong> on the booking landing page, followed by Priority Boarding delivered four weeks early in a separate spec-driven AI effort.</p>
+  </article>
+
   <article class="study" aria-labelledby="best-buy">
     <p class="where">Best Buy · Technical Lead and Architect · 2022 to 2025</p>
-    <h2 id="best-buy">Five teams, one screen, separate releases</h2>
+    <h2 id="best-buy">Consolidating five domain teams onto one micro-frontend workbench</h2>
     <p>
       Support agents were switching between separate legacy tools to resolve one customer's problem.
       The new workbench had to feel like a single product, while five domain teams (more than 30
@@ -72,34 +161,6 @@ const domains = [1, 2, 3, 4, 5];
     </div>
 
     <p class="result"><strong>7 days to under 60 minutes</strong> to deploy a change.</p>
-  </article>
-
-  <article class="study" aria-labelledby="southwest">
-    <p class="where">Southwest Airlines · Technical Lead · 2025 to 2026</p>
-    <h2 id="southwest">A booking team that didn't wait on its APIs</h2>
-    <p>
-      We were rebuilding the customer booking flow to be responsive and mobile-first. I led the
-      landing page, the payment step and a new ancillary product. Each step of a booking depends on
-      the ones before it, and on services other teams run. When one was down in a test environment,
-      developers couldn't build and testers couldn't verify.
-    </p>
-
-    <figure>
-      <ol class="flow">
-        <li><strong>Record</strong><span>Walk through a booking scenario once while the services are up</span></li>
-        <li><strong>Save</strong><span>Keep the API responses together with the browser's session state</span></li>
-        <li><strong>Replay</strong><span>Reopen the same scenario later, whether or not the services respond</span></li>
-      </ol>
-      <figcaption>The Chrome extension I led for the team.</figcaption>
-    </figure>
-
-    <p>
-      The flow keeps state in session storage as well as in API responses, so the extension captured
-      both. It ran entirely in the browser, with no new service to deploy, and it was built for
-      analysts and testers as well as developers.
-    </p>
-
-    <p class="result"><strong>Zero post-release defects</strong> on the booking landing page.</p>
   </article>
 </BaseLayout>
 
@@ -161,7 +222,8 @@ const domains = [1, 2, 3, 4, 5];
 
   .layer,
   .domains li,
-  .flow li {
+  .flow li,
+  .split li {
     background: var(--bg-surface);
     border: 1px solid var(--border-card);
     border-radius: 10px;
@@ -178,7 +240,8 @@ const domains = [1, 2, 3, 4, 5];
 
   .layer span,
   .domains span,
-  .flow span {
+  .flow span,
+  .split span {
     font-size: 0.88rem;
     color: var(--text-secondary);
   }
@@ -189,7 +252,8 @@ const domains = [1, 2, 3, 4, 5];
   }
 
   .domains,
-  .flow {
+  .flow,
+  .split {
     list-style: none;
     padding: 0;
     display: grid;
@@ -204,8 +268,13 @@ const domains = [1, 2, 3, 4, 5];
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
+  .split {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .domains li,
-  .flow li {
+  .flow li,
+  .split li {
     display: flex;
     flex-direction: column;
     gap: 0.2rem;
@@ -239,7 +308,8 @@ const domains = [1, 2, 3, 4, 5];
 
   @media (max-width: 720px) {
     .decisions,
-    .flow {
+    .flow,
+    .split {
       grid-template-columns: 1fr;
     }
 
