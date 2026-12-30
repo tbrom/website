@@ -19,6 +19,17 @@ export const unboxSummary = {
   status: "Private personal app",
 };
 
+export const showdownSummary = {
+  kicker: "RECENT BUILD · 2026",
+  name: "Showdown",
+  shortDescription:
+    "Installable scorekeeper and matchup ledger for the Riftbound TCG. Built for one phone in the middle of the table, with 1v1, 2v2, official alt art, and shared cloud playgroups.",
+  ctaLabel: "Explore Showdown →",
+  href: "/showdown/",
+  liveUrl: "https://showdown-tabletop-app.web.app",
+  liveLabel: "Open App ↗",
+};
+
 export const publicProjects: ProjectItem[] = [
   {
     name: "Show-Me Assistant",

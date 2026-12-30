@@ -5,9 +5,10 @@ import ExperienceLedger from "../components/ExperienceLedger.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import { profile } from "../data/profile";
 import { experience } from "../data/experience";
-import { publicProjects, unboxSummary } from "../data/projects";
+import { publicProjects, showdownSummary, unboxSummary } from "../data/projects";
 import unboxHomeDark from "../assets/unbox/duo-home-dark.png";
 import unboxHomeLight from "../assets/unbox/duo-home-light.png";
+import showdownTabletop from "../assets/showdown/tabletop-1v1.png";
 ---
 
 <BaseLayout
@@ -72,6 +73,44 @@ import unboxHomeLight from "../assets/unbox/duo-home-light.png";
         <a class="unbox-cta" href={unboxSummary.href}>
           {unboxSummary.ctaLabel}
         </a>
+      </div>
+    </aside>
+  </section>
+
+  <section class="section" aria-labelledby="showdown-heading">
+    <div class="section-head">
+      <h2 id="showdown-heading">Live Web App</h2>
+      <span>RIFTBOUND TCG</span>
+    </div>
+    <aside class="showdown-card" aria-label="Featured web app: Showdown">
+      <div class="phone-frame showdown-frame">
+        <Image
+          src={showdownTabletop}
+          alt="Showdown 1v1 tabletop screen with rotated top pane and upright bottom pane showing Final Point"
+          widths={[168, 280, 390]}
+          sizes="(max-width: 480px) 168px, 142px"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+
+      <div class="unbox-copy">
+        <p class="unbox-kicker">{showdownSummary.kicker}</p>
+        <h2>{showdownSummary.name}</h2>
+        <p class="unbox-desc">{showdownSummary.shortDescription}</p>
+        <div class="showdown-links">
+          <a class="unbox-cta" href={showdownSummary.href}>
+            {showdownSummary.ctaLabel}
+          </a>
+          <a
+            class="unbox-cta-secondary"
+            href={showdownSummary.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {showdownSummary.liveLabel}
+          </a>
+        </div>
       </div>
     </aside>
   </section>
@@ -217,6 +256,43 @@ import unboxHomeLight from "../assets/unbox/duo-home-light.png";
     opacity: 0.82;
   }
 
+  .showdown-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-card);
+    border-radius: 12px;
+    padding: 1.25rem;
+    display: flex;
+    gap: 1.35rem;
+    align-items: center;
+  }
+
+  .showdown-frame {
+    background: #0e0f12;
+  }
+
+  .showdown-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.75rem 1.35rem;
+  }
+
+  .unbox-cta-secondary {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    white-space: nowrap;
+    color: var(--text-secondary);
+    border-bottom: 1px solid var(--border-strong);
+    padding-bottom: 2px;
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .unbox-cta-secondary:hover {
+    color: var(--text-primary);
+    border-bottom-color: var(--accent);
+  }
+
   .code-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
@@ -235,7 +311,8 @@ import unboxHomeLight from "../assets/unbox/duo-home-light.png";
   }
 
   @media (max-width: 480px) {
-    .unbox-card {
+    .unbox-card,
+    .showdown-card {
       flex-direction: column;
       align-items: flex-start;
     }

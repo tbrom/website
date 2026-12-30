@@ -6,7 +6,7 @@ import { profile } from "../data/profile";
 interface Props {
   title: string;
   description: string;
-  activeNav?: "overview" | "work" | "unbox";
+  activeNav?: "overview" | "work" | "unbox" | "showdown";
   ogImage?: string;
   noindex?: boolean;
 }
@@ -87,6 +87,13 @@ const ogImageUrl = new URL(ogImage, Astro.site ?? "https://tylorbrom.com").toStr
               href="/unbox/"
             >
               UNBOX
+            </a>
+            <a
+              class:list={["nav-link", activeNav === "showdown" && "active"]}
+              aria-current={activeNav === "showdown" ? "page" : undefined}
+              href="/showdown/"
+            >
+              SHOWDOWN
             </a>
             <ThemeToggle />
           </nav>

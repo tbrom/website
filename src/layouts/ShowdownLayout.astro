@@ -1,0 +1,271 @@
+---
+import "../styles/global.css";
+import ThemeToggle from "../components/ThemeToggle.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  ogImage?: string;
+}
+
+const {
+  title,
+  description,
+  ogImage = "/og-image.png",
+} = Astro.props;
+
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? "https://tylorbrom.com").toString();
+const ogImageUrl = new URL(ogImage, Astro.site ?? "https://tylorbrom.com").toString();
+const liveUrl = "https://showdown-tabletop-app.web.app";
+---
+
+<!doctype html>
+<html lang="en" data-theme="dark" data-brand="showdown">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageUrl} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <script is:inline>
+      (() => {
+        let theme = "dark";
+        try {
+          if (localStorage.getItem("theme") === "light") {
+            theme = "light";
+          }
+        } catch {}
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container">
+        <div class="topbar">
+          <div class="brand-cluster">
+            <a class="showdown-brand" href="/showdown/">
+              <span class="brass-pip" aria-hidden="true"></span>
+              <span>Showdown</span>
+            </a>
+            <span class="brand-sep" aria-hidden="true">/</span>
+            <a class="byline-link" href="/">by Tylor Brom</a>
+          </div>
+
+          <nav class="nav" aria-label="Showdown navigation">
+            <a class="nav-link active" aria-current="page" href="/showdown/">
+              Overview
+            </a>
+            <a
+              class="nav-link"
+              href={liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Open App ↗
+            </a>
+            <a class="nav-link" href="/">Portfolio</a>
+            <ThemeToggle />
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" class="site-main">
+      <div class="container">
+        <slot />
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-inner">
+          <span>
+            Showdown · Riftbound tabletop companion by <a class="footer-author" href="/">Tylor Brom</a>
+          </span>
+          <div class="footer-links">
+            <a href="/showdown/">Overview</a>
+            <a href={liveUrl} target="_blank" rel="noopener noreferrer">Open App</a>
+            <a href="/">Portfolio</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  /* Matte obsidian & brass palette matching Showdown's Inscribed Tabletop UI. */
+  :root[data-brand="showdown"],
+  :root[data-brand="showdown"][data-theme="dark"] {
+    --bg-canvas: #0e0f12;
+    --bg-surface: #131418;
+    --bg-surface-hover: #15171b;
+    --border-subtle: rgba(255, 255, 255, 0.1);
+    --border-card: rgba(255, 255, 255, 0.12);
+    --border-strong: rgba(255, 255, 255, 0.28);
+    --text-primary: #f1ede5;
+    --text-secondary: #a8a399;
+    --text-muted: #8a877f;
+    --accent: #c5a059;
+    --accent-soft: rgba(197, 160, 89, 0.12);
+    --cta-bg: #f1ede5;
+    --cta-fg: #0e0f12;
+    --device-border: rgba(255, 255, 255, 0.14);
+    --device-shadow: 0 20px 44px rgba(0, 0, 0, 0.5);
+    --container-max: 1080px;
+  }
+
+  :root[data-brand="showdown"][data-theme="light"] {
+    --bg-canvas: #f6f3ec;
+    --bg-surface: #efeae0;
+    --bg-surface-hover: #e6dfd2;
+    --border-subtle: rgba(24, 23, 21, 0.11);
+    --border-card: rgba(24, 23, 21, 0.13);
+    --border-strong: rgba(24, 23, 21, 0.28);
+    --text-primary: #181715;
+    --text-secondary: #4e4a42;
+    --text-muted: #666157;
+    --accent: #8c6a2a;
+    --accent-soft: rgba(140, 106, 42, 0.1);
+    --cta-bg: #181715;
+    --cta-fg: #f6f3ec;
+    --device-border: rgba(24, 23, 21, 0.16);
+    --device-shadow: 0 14px 32px rgba(24, 23, 21, 0.16);
+  }
+</style>
+
+<style>
+  .site-header {
+    padding-block: 1.25rem 0.75rem;
+  }
+
+  .topbar {
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .nav :global(.theme-toggle) {
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    min-height: 36px;
+    padding-inline: 0.8rem;
+  }
+
+  .nav :global(.toggle-label) {
+    display: inline-block;
+    text-transform: lowercase;
+  }
+
+  .nav :global(.toggle-label)::first-letter {
+    text-transform: uppercase;
+  }
+
+  .nav-link {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    padding-block: 0.45rem;
+  }
+
+  .nav-link.active {
+    color: var(--text-primary);
+  }
+
+  .footer-inner {
+    font-family: var(--font-body);
+    font-size: 0.88rem;
+  }
+
+  .brand-cluster {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+
+  .showdown-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-family: var(--font-heading);
+    font-size: 1.18rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    white-space: nowrap;
+  }
+
+  .brass-pip {
+    width: 9px;
+    height: 9px;
+    transform: rotate(45deg);
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .brand-sep {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--border-strong);
+  }
+
+  .byline-link {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    transition: color 0.15s ease;
+    white-space: nowrap;
+  }
+
+  .byline-link:hover {
+    color: var(--accent);
+  }
+
+  .footer-author {
+    color: var(--text-secondary);
+    border-bottom: 1px solid var(--border-strong);
+    padding-bottom: 1px;
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .footer-author:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  @media (max-width: 680px) {
+    .topbar {
+      position: relative;
+      gap: 0.35rem 1rem;
+    }
+
+    .nav :global(.theme-toggle) {
+      position: absolute;
+      top: -4px;
+      right: 0;
+    }
+
+    .footer-links {
+      flex-wrap: wrap;
+      gap: 0.65rem 1.1rem;
+    }
+  }
+</style>
