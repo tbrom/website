@@ -4,7 +4,7 @@ import ShowdownLayout from "../../layouts/ShowdownLayout.astro";
 import tabletop1v1 from "../../assets/showdown/tabletop-1v1.png";
 import tabletop2v2 from "../../assets/showdown/tabletop-2v2.png";
 import legendPicker from "../../assets/showdown/legend-picker.png";
-import matchSetup from "../../assets/showdown/match-setup.png";
+import pointHistory from "../../assets/showdown/point-history.png";
 import statsLedger from "../../assets/showdown/stats-ledger.png";
 
 const liveUrl = "https://showdown-tabletop-app.web.app";
@@ -49,12 +49,12 @@ const liveUrl = "https://showdown-tabletop-app.web.app";
 
   <section class="band split" aria-labelledby="tabletop-heading">
     <div class="copy">
-      <h2 id="tabletop-heading">Made to sit between both sides</h2>
+      <h2 id="tabletop-heading">1v1 and 2v2 on one phone</h2>
       <p>
-        The top half is rotated 180° so the player across from you reads their score, Legend art, and controls upright on a phone, tablet, or foldable.
+        The top half is rotated 180° so both sides read their score, Legend art, and controls upright across the table. Works on phones, tablets, and foldables without switching to a side-by-side layout.
       </p>
       <p>
-        Supports first to 8 in 1v1 and first to 11 shared points in 2v2, with Best-of-3 win pips, a 2d6 roller to decide who goes first, and wake lock so the screen stays on during a game.
+        Supports first to 8 in 1v1 and first to 11 shared team points in 2v2, with both teammates' Legends side by side, Best-of-3 game pips, and wake lock so the screen stays on.
       </p>
     </div>
     <div class="phones-one">
@@ -81,31 +81,31 @@ const liveUrl = "https://showdown-tabletop-app.web.app";
       </div>
     </div>
     <div class="copy">
-      <h2 id="art-heading">Official art and alternate printings</h2>
+      <h2 id="art-heading">Official Legend art and alternate printings</h2>
       <p>
-        Every Legend uses cropped official card art, including Overnumbered and Signature versions. Your active Legend stays pinned first so switching printings takes one tap.
+        All 58 Riftbound Legends use cropped official card art, including Overnumbered and Signature versions. Tap a player's label to swap Legends or switch printings right from the table.
       </p>
       <p>
-        You can filter by both domains at once or search by name. When you sign in, your art picks follow you to other devices.
+        Search by name or filter by both domains at once. When you sign in, your chosen printings sync across devices.
       </p>
     </div>
   </section>
 
-  <section class="band split" aria-labelledby="setup-heading">
+  <section class="band split" aria-labelledby="history-heading">
     <div class="copy">
-      <h2 id="setup-heading">Saves on the final point</h2>
+      <h2 id="history-heading">Point history and 2d6 high roll</h2>
       <p>
-        Match Setup puts the active playgroup, seats, and Legend art on one screen, with inline player creation right inside the dropdown. If your account is linked to a player, your seat fills in on its own.
+        Every point tap is logged with a timestamp and the score change, making it easy to tell if someone accidentally double-tapped or counted a hold point twice on the same turn.
       </p>
       <p>
-        Hitting 8 or 11 records the match automatically instead of making you tap through another confirmation. If it was a misclick, Undo last point deletes the saved match and steps the score back. Every tap is timestamped in Point History in case someone isn't sure whether a point was already counted.
+        Undo steps back one tap at a time, and a built-in 2d6 high roller settles who goes first at the start of a match.
       </p>
     </div>
     <div class="phones-one">
       <div class="device">
         <Image
-          src={matchSetup}
-          alt="Match Setup modal showing active playgroup Friday Pod, 1v1 and Bo3 toggles, and Legend thumbnails"
+          src={pointHistory}
+          alt="Point History sheet showing timestamped +1 and -1 score events and Undo Last Point button"
           widths={[280, 420, 640]}
           sizes="(max-width: 860px) 76vw, 310px"
         />
@@ -125,12 +125,12 @@ const liveUrl = "https://showdown-tabletop-app.web.app";
       </div>
     </div>
     <div class="copy">
-      <h2 id="stats-heading">Playgroups, linked accounts, and records</h2>
+      <h2 id="stats-heading">Head-to-head, duo, and Legend records</h2>
       <p>
-        Use it offline on one device, or create a cloud playgroup and share a six-character invite code so everyone sees the same roster and match history.
+        Play offline on one phone, or share a cloud playgroup with a six-character invite code so everyone at the table sees the same roster, match history, and standings.
       </p>
       <p>
-        Signing in is optional. Players who link their account to their name in a playgroup see their own head-to-head and Legend records first, plus combined career stats across every group they play in.
+        Tracks overall 1v1 records, head-to-head against each friend, static 2v2 duo pairings, and Legend vs. Legend win rates. Optional accounts let you link your name across playgroups to see your own records first and combine stats across groups.
       </p>
     </div>
   </section>
@@ -140,19 +140,19 @@ const liveUrl = "https://showdown-tabletop-app.web.app";
     <dl class="facts">
       <div>
         <dt>Installable web app</dt>
-        <dd>Built with React, TypeScript, and Vite. Add it to your Home Screen on iOS or Android to run full screen with safe-area padding around status bars and hinges.</dd>
+        <dd>Built with React, TypeScript, and Vite. Runs in the browser or installed to your Home Screen on iOS and Android.</dd>
       </div>
       <div>
-        <dt>Synced with Firestore</dt>
-        <dd>Cloud playgroups start with anonymous auth so you don't hit a login wall. Creating an email account upgrades that session in place, keeping your existing groups.</dd>
+        <dt>Local first, cloud optional</dt>
+        <dd>Works completely offline with local storage, or syncs playgroups in real time through Cloud Firestore.</dd>
       </div>
       <div>
-        <dt>Server-side rules</dt>
-        <dd>Firestore rules enforce group membership, immutable matches, owner-only profiles, and self-only player links, tuned to stay under Firestore's 1,000-expression limit even on 3-game 2v2 matches.</dd>
+        <dt>Accounts via Firebase Auth</dt>
+        <dd>Cloud playgroups start without a login wall using anonymous auth. Creating an account upgrades that session in place so you keep your existing groups.</dd>
       </div>
       <div>
-        <dt>Private by default</dt>
-        <dd>No ads or analytics. Email addresses stay inside Firebase Authentication and are never stored in Firestore.</dd>
+        <dt>No ads or tracking</dt>
+        <dd>Only nicknames and match records are written to Firestore. Email addresses stay inside Firebase Authentication.</dd>
       </div>
     </dl>
   </section>
