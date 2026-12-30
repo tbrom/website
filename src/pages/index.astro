@@ -9,6 +9,7 @@ import { publicProjects, showdownSummary, unboxSummary } from "../data/projects"
 import unboxHomeDark from "../assets/unbox/duo-home-dark.png";
 import unboxHomeLight from "../assets/unbox/duo-home-light.png";
 import showdownTabletop from "../assets/showdown/tabletop-1v1.png";
+import showdownStats from "../assets/showdown/stats-ledger.png";
 ---
 
 <BaseLayout
@@ -79,23 +80,34 @@ import showdownTabletop from "../assets/showdown/tabletop-1v1.png";
 
   <section class="section" aria-labelledby="showdown-heading">
     <div class="section-head">
-      <h2 id="showdown-heading">Live Web App</h2>
-      <span>RIFTBOUND TCG</span>
+      <h2 id="showdown-heading">Recent Build</h2>
+      <span>WEB APP</span>
     </div>
     <aside class="showdown-card" aria-label="Featured web app: Showdown">
-      <div class="phone-frame showdown-frame">
-        <Image
-          src={showdownTabletop}
-          alt="Showdown 1v1 tabletop screen with rotated top pane and upright bottom pane showing Final Point"
-          widths={[168, 280, 390]}
-          sizes="(max-width: 480px) 168px, 142px"
-          loading="lazy"
-          decoding="async"
-        />
+      <div class="showdown-phones">
+        <div class="phone-frame showdown-frame">
+          <Image
+            src={showdownTabletop}
+            alt="Showdown 1v1 tabletop screen with rotated top pane and upright bottom pane showing Final Point"
+            widths={[124, 248, 390]}
+            sizes="(max-width: 480px) 136px, 124px"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div class="phone-frame showdown-frame">
+          <Image
+            src={showdownStats}
+            alt="Showdown Stats and History screen showing 1v1 standings and head-to-head records"
+            widths={[124, 248, 390]}
+            sizes="(max-width: 480px) 136px, 124px"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
       </div>
 
       <div class="unbox-copy">
-        <p class="unbox-kicker">{showdownSummary.kicker}</p>
         <h2>{showdownSummary.name}</h2>
         <p class="unbox-desc">{showdownSummary.shortDescription}</p>
         <div class="showdown-links">
@@ -262,11 +274,18 @@ import showdownTabletop from "../assets/showdown/tabletop-1v1.png";
     border-radius: 12px;
     padding: 1.25rem;
     display: flex;
-    gap: 1.35rem;
+    gap: 1.75rem;
     align-items: center;
   }
 
+  .showdown-phones {
+    display: flex;
+    gap: 0.75rem;
+    flex-shrink: 0;
+  }
+
   .showdown-frame {
+    width: 124px;
     background: #0e0f12;
   }
 
@@ -319,6 +338,10 @@ import showdownTabletop from "../assets/showdown/tabletop-1v1.png";
 
     .phone-frame {
       width: 168px;
+    }
+
+    .showdown-frame {
+      width: 136px;
     }
   }
 </style>

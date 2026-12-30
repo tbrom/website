@@ -23,7 +23,7 @@ export const showdownSummary = {
   kicker: "RECENT BUILD · 2026",
   name: "Showdown",
   shortDescription:
-    "Installable scorekeeper and matchup ledger for the Riftbound TCG. Built for one phone in the middle of the table, with 1v1, 2v2, official alt art, and shared cloud playgroups.",
+    "Scorekeeper and match history for the Riftbound TCG. Tracks 1v1 and 2v2 games on one phone between players, with official alt art and shared playgroups.",
   ctaLabel: "Explore Showdown →",
   href: "/showdown/",
   liveUrl: "https://showdown-tabletop-app.web.app",

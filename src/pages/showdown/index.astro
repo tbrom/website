@@ -11,15 +11,14 @@ const liveUrl = "https://showdown-tabletop-app.web.app";
 ---
 
 <ShowdownLayout
-  title="Showdown — Tabletop Companion for Riftbound"
-  description="Installable scorekeeper and matchup ledger for the Riftbound TCG. Built for one phone in the middle of the table, with 1v1, 2v2, official alt art, and shared cloud playgroups."
+  title="Showdown · Riftbound Scorekeeper"
+  description="Scorekeeper and match history for the Riftbound TCG. Tracks 1v1 and 2v2 games on one phone between players, with official alt art and shared playgroups."
 >
   <section class="hero" aria-label="Showdown overview">
     <div class="hero-copy">
-      <p class="eyebrow">RIFTBOUND TCG · 2026</p>
-      <h1>Built for the middle of the table.</h1>
+      <h1>Scorekeeper and match history for Riftbound.</h1>
       <p class="lead">
-        Showdown is an installable scorekeeper and matchup ledger for the Riftbound TCG. Put one phone between both sides for 1v1 or 2v2, track every point, and keep personal records across playgroups.
+        One phone sits in the middle of the table for 1v1 or 2v2. Track points, log every tap, and keep head-to-head records with your playgroup.
       </p>
       <div class="hero-actions">
         <a
@@ -30,28 +29,16 @@ const liveUrl = "https://showdown-tabletop-app.web.app";
         >
           Open Showdown ↗
         </a>
-        <a class="link-secondary" href="#tabletop">See how it works</a>
       </div>
-      <p class="hero-meta">Installable PWA · iOS, Android, and desktop</p>
     </div>
 
-    <div class="hero-phones" aria-hidden="true">
-      <div class="device hero-device-back">
-        <Image
-          src={tabletop2v2}
-          alt="Showdown 2v2 shared-score tabletop showing four Legends side by side"
-          widths={[240, 360, 560]}
-          sizes="(max-width: 820px) 42vw, 240px"
-          loading="eager"
-          decoding="async"
-        />
-      </div>
-      <div class="device hero-device-front">
+    <div class="hero-phone">
+      <div class="device">
         <Image
           src={tabletop1v1}
           alt="Showdown 1v1 tabletop screen showing Ahri and Kai'Sa Overnumbered art at 6 to 7"
           widths={[240, 390, 640]}
-          sizes="(max-width: 820px) 48vw, 268px"
+          sizes="(max-width: 860px) 72vw, 280px"
           loading="eager"
           fetchpriority="high"
           decoding="async"
@@ -60,44 +47,30 @@ const liveUrl = "https://showdown-tabletop-app.web.app";
     </div>
   </section>
 
-  <section id="tabletop" class="band split" aria-labelledby="tabletop-heading">
+  <section class="band split" aria-labelledby="tabletop-heading">
     <div class="copy">
-      <h2 id="tabletop-heading">One phone between two players</h2>
+      <h2 id="tabletop-heading">Made to sit between both sides</h2>
       <p>
-        The top half sits rotated 180° so both sides read their own score, Legend art, and controls upright—whether you're playing on a phone, a tablet, or an unfolded foldable.
+        The top half is rotated 180° so the player across from you reads their score, Legend art, and controls upright on a phone, tablet, or foldable.
       </p>
       <p>
-        Track first to 8 in 1v1 or 11 shared points in 2v2 with Best-of-3 win pips, a matte brass Final Point cue, a 2d6 high-roller to decide who goes first, and Screen Wake Lock so the display stays awake all game.
+        Supports first to 8 in 1v1 and first to 11 shared points in 2v2, with Best-of-3 win pips, a 2d6 roller to decide who goes first, and wake lock so the screen stays on during a game.
       </p>
     </div>
-    <div class="phones">
-      <figure>
-        <div class="device">
-          <Image
-            src={tabletop1v1}
-            alt="1v1 match at 6 to 7 with Final Point indicator and Bo3 game-win pips"
-            widths={[240, 360, 560]}
-            sizes="(max-width: 860px) 44vw, 260px"
-          />
-        </div>
-        <figcaption>1v1 · First to 8</figcaption>
-      </figure>
-      <figure>
-        <div class="device">
-          <Image
-            src={tabletop2v2}
-            alt="2v2 shared-score match at 9 to 10 with two Legends split side by side per team"
-            widths={[240, 360, 560]}
-            sizes="(max-width: 860px) 44vw, 260px"
-          />
-        </div>
-        <figcaption>2v2 · First to 11</figcaption>
-      </figure>
+    <div class="phones-one">
+      <div class="device">
+        <Image
+          src={tabletop2v2}
+          alt="2v2 shared-score match at 9 to 10 with two Legends split side by side per team"
+          widths={[260, 390, 640]}
+          sizes="(max-width: 860px) 72vw, 290px"
+        />
+      </div>
     </div>
   </section>
 
   <section class="band split flip" aria-labelledby="art-heading">
-    <div class="phones phones-one">
+    <div class="phones-one">
       <div class="device">
         <Image
           src={legendPicker}
@@ -108,27 +81,27 @@ const liveUrl = "https://showdown-tabletop-app.web.app";
       </div>
     </div>
     <div class="copy">
-      <h2 id="art-heading">Official art, including alternate printings</h2>
+      <h2 id="art-heading">Official art and alternate printings</h2>
       <p>
-        Browse all 58 Riftbound Legends with 145 official cropped WebP artworks covering Base, Overnumbered, and Signature printings. Your active Legend stays pinned to the first slot so swapping printings takes one tap.
+        Every Legend uses cropped official card art, including Overnumbered and Signature versions. Your active Legend stays pinned first so switching printings takes one tap.
       </p>
       <p>
-        Filter by both domains at once, search by name or title, and keep your favorite printings synced across devices when you sign in.
+        You can filter by both domains at once or search by name. When you sign in, your art picks follow you to other devices.
       </p>
     </div>
   </section>
 
   <section class="band split" aria-labelledby="setup-heading">
     <div class="copy">
-      <h2 id="setup-heading">Auto-saved finishes and a tap-by-tap log</h2>
+      <h2 id="setup-heading">Saves on the final point</h2>
       <p>
-        Match Setup pairs each seat with its Legend thumbnail, art variant, and playgroup roster—including inline player creation right inside the dropdown. When you link your profile, your seat fills itself in automatically.
+        Match Setup puts the active playgroup, seats, and Legend art on one screen, with inline player creation right inside the dropdown. If your account is linked to a player, your seat fills in on its own.
       </p>
       <p>
-        Reaching 8 or 11 saves the match by default so there's no extra confirmation to tap. If the last point was a misclick, one tap on <em>Undo last point</em> deletes the record and steps the score back.
+        Hitting 8 or 11 records the match automatically instead of making you tap through another confirmation. If it was a misclick, Undo last point deletes the saved match and steps the score back. Every tap is timestamped in Point History in case someone isn't sure whether a point was already counted.
       </p>
     </div>
-    <div class="phones phones-one">
+    <div class="phones-one">
       <div class="device">
         <Image
           src={matchSetup}
@@ -141,7 +114,7 @@ const liveUrl = "https://showdown-tabletop-app.web.app";
   </section>
 
   <section class="band split flip" aria-labelledby="stats-heading">
-    <div class="phones phones-one">
+    <div class="phones-one">
       <div class="device">
         <Image
           src={statsLedger}
@@ -152,63 +125,43 @@ const liveUrl = "https://showdown-tabletop-app.web.app";
       </div>
     </div>
     <div class="copy">
-      <h2 id="stats-heading">Playgroups, linked profiles, and matchup records</h2>
+      <h2 id="stats-heading">Playgroups, linked accounts, and records</h2>
       <p>
-        Start offline on a single phone, or create a shared cloud playgroup with a 6-character invite code so everyone at the table sees the same roster, match history, and live standings.
+        Use it offline on one device, or create a cloud playgroup and share a six-character invite code so everyone sees the same roster and match history.
       </p>
       <p>
-        Optional Firebase Auth accounts let players claim their slot across groups—highlighting personal records first, tracking 1v1 head-to-head, 2v2 duo pairings, Legend vs. Legend matchups, and cross-group career totals.
+        Signing in is optional. Players who link their account to their name in a playgroup see their own head-to-head and Legend records first, plus combined career stats across every group they play in.
       </p>
     </div>
   </section>
 
   <section class="band" aria-labelledby="tech-heading">
-    <h2 id="tech-heading">Under the hood</h2>
+    <h2 id="tech-heading">How it's built</h2>
     <dl class="facts">
       <div>
-        <dt>Offline-first PWA</dt>
-        <dd>Built with React 19, TypeScript, Tailwind CSS v4, and Vite. Safe-area insets handle iOS status bars and foldable screens in standalone mode.</dd>
+        <dt>Installable web app</dt>
+        <dd>Built with React, TypeScript, and Vite. Add it to your Home Screen on iOS or Android to run full screen with safe-area padding around status bars and hinges.</dd>
       </div>
       <div>
-        <dt>Real-time cloud sync</dt>
-        <dd>Cloud Firestore syncs playgroups, rosters, and matches live, using Anonymous Auth that upgrades in place when a player creates an account.</dd>
+        <dt>Synced with Firestore</dt>
+        <dd>Cloud playgroups start with anonymous auth so you don't hit a login wall. Creating an email account upgrades that session in place, keeping your existing groups.</dd>
       </div>
       <div>
-        <dt>Strict Firestore rules</dt>
-        <dd>Owner-only profiles, self-only player slot claiming, and match validation tuned under Firestore Rules' 1,000-expression cap for 3-game 2v2 Bo3 matches.</dd>
+        <dt>Server-side rules</dt>
+        <dd>Firestore rules enforce group membership, immutable matches, owner-only profiles, and self-only player links, tuned to stay under Firestore's 1,000-expression limit even on 3-game 2v2 matches.</dd>
       </div>
       <div>
-        <dt>No ads, no trackers</dt>
-        <dd>No emails or PII are stored in Firestore. Every image is official Riftbound card art served as immutable cached WebP crops.</dd>
+        <dt>Private by default</dt>
+        <dd>No ads or analytics. Email addresses stay inside Firebase Authentication and are never stored in Firestore.</dd>
       </div>
     </dl>
-  </section>
-
-  <section class="band cta-band" aria-labelledby="try-heading">
-    <div>
-      <h2 id="try-heading">Try it at your next game night</h2>
-      <p>
-        Works straight from the browser—add it to your Home Screen on iOS or Android for a full-screen tabletop scorekeeper.
-      </p>
-    </div>
-    <div class="cta-actions">
-      <a
-        class="btn-primary"
-        href={liveUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Open Showdown ↗
-      </a>
-      <a class="link-secondary" href="/">Back to portfolio</a>
-    </div>
   </section>
 </ShowdownLayout>
 
 <style>
   .hero {
     display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
     gap: 3rem;
     align-items: center;
     padding-block: 2.5rem 3.5rem;
@@ -216,10 +169,9 @@ const liveUrl = "https://showdown-tabletop-app.web.app";
   }
 
   .hero-copy h1 {
-    font-size: clamp(2.15rem, 4.4vw, 3.1rem);
+    font-size: clamp(2.15rem, 4.3vw, 3rem);
     font-weight: 600;
-    line-height: 1.06;
-    margin-top: 0.65rem;
+    line-height: 1.08;
     margin-bottom: 1.15rem;
     text-wrap: balance;
   }
@@ -228,7 +180,7 @@ const liveUrl = "https://showdown-tabletop-app.web.app";
     font-size: 1rem;
     line-height: 1.65;
     color: var(--text-secondary);
-    max-width: 46ch;
+    max-width: 44ch;
     margin-bottom: 1.7rem;
   }
 
@@ -237,7 +189,6 @@ const liveUrl = "https://showdown-tabletop-app.web.app";
     flex-wrap: wrap;
     align-items: center;
     gap: 0.9rem 1.4rem;
-    margin-bottom: 1rem;
   }
 
   .btn-primary {
@@ -260,34 +211,13 @@ const liveUrl = "https://showdown-tabletop-app.web.app";
     opacity: 0.88;
   }
 
-  .link-secondary {
-    font-size: 0.9rem;
-    font-weight: 500;
-    color: var(--text-secondary);
-    border-bottom: 1px solid var(--border-strong);
-    padding-bottom: 2px;
-    transition: color 0.15s ease, border-color 0.15s ease;
-    white-space: nowrap;
-  }
-
-  .link-secondary:hover {
-    color: var(--accent);
-    border-bottom-color: var(--accent);
-  }
-
-  .hero-meta {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    color: var(--text-muted);
-    letter-spacing: 0.03em;
-  }
-
-  .hero-phones {
-    position: relative;
+  .hero-phone {
     display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    min-height: 480px;
+    justify-content: center;
+  }
+
+  .hero-phone .device {
+    width: min(100%, 280px);
   }
 
   .device {
@@ -303,21 +233,6 @@ const liveUrl = "https://showdown-tabletop-app.web.app";
     height: auto;
   }
 
-  .hero-device-front {
-    position: relative;
-    z-index: 2;
-    width: 248px;
-  }
-
-  .hero-device-back {
-    position: absolute;
-    left: 16%;
-    top: 2.2rem;
-    z-index: 1;
-    width: 215px;
-    opacity: 0.92;
-  }
-
   .band {
     padding-block: 4rem;
     border-bottom: 1px solid var(--border-subtle);
@@ -329,18 +244,17 @@ const liveUrl = "https://showdown-tabletop-app.web.app";
 
   .split {
     display: grid;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
     gap: 3rem;
     align-items: center;
   }
 
   .split.flip {
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
   }
 
   .copy h2,
-  .band > h2,
-  .cta-band h2 {
+  .band > h2 {
     font-size: clamp(1.5rem, 2.8vw, 2rem);
     font-weight: 600;
     line-height: 1.16;
@@ -348,8 +262,7 @@ const liveUrl = "https://showdown-tabletop-app.web.app";
     text-wrap: balance;
   }
 
-  .copy p,
-  .cta-band p {
+  .copy p {
     font-size: 0.96rem;
     line-height: 1.66;
     color: var(--text-secondary);
@@ -358,27 +271,6 @@ const liveUrl = "https://showdown-tabletop-app.web.app";
 
   .copy p + p {
     margin-top: 0.95rem;
-  }
-
-  .phones {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.25rem;
-    align-items: start;
-  }
-
-  .phones figure {
-    display: flex;
-    flex-direction: column;
-    gap: 0.65rem;
-  }
-
-  .phones figcaption {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    color: var(--text-muted);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
   }
 
   .phones-one {
@@ -417,48 +309,11 @@ const liveUrl = "https://showdown-tabletop-app.web.app";
     color: var(--text-secondary);
   }
 
-  .cta-band {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1.5rem 2.5rem;
-    flex-wrap: wrap;
-    background: var(--bg-surface);
-    border: 1px solid var(--border-card);
-    border-radius: 10px;
-    padding: 2rem;
-    margin-top: 3rem;
-  }
-
-  .cta-actions {
-    display: flex;
-    align-items: center;
-    gap: 1rem 1.4rem;
-    flex-wrap: wrap;
-  }
-
   @media (max-width: 860px) {
     .hero {
       grid-template-columns: 1fr;
       gap: 2.5rem;
       padding-block: 1.5rem 3rem;
-    }
-
-    .hero-phones {
-      justify-content: center;
-      min-height: auto;
-      gap: 1rem;
-    }
-
-    .hero-device-back {
-      position: static;
-      width: 44%;
-      max-width: 210px;
-    }
-
-    .hero-device-front {
-      width: 48%;
-      max-width: 230px;
     }
 
     .split,
@@ -467,7 +322,7 @@ const liveUrl = "https://showdown-tabletop-app.web.app";
       gap: 2rem;
     }
 
-    .split.flip .phones {
+    .split.flip .phones-one {
       order: 2;
     }
 

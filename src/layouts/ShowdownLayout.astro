@@ -60,7 +60,6 @@ const liveUrl = "https://showdown-tabletop-app.web.app";
         <div class="topbar">
           <div class="brand-cluster">
             <a class="showdown-brand" href="/showdown/">
-              <span class="brass-pip" aria-hidden="true"></span>
               <span>Showdown</span>
             </a>
             <span class="brand-sep" aria-hidden="true">/</span>
@@ -205,21 +204,12 @@ const liveUrl = "https://showdown-tabletop-app.web.app";
   .showdown-brand {
     display: inline-flex;
     align-items: center;
-    gap: 0.55rem;
     font-family: var(--font-heading);
     font-size: 1.18rem;
     font-weight: 600;
     letter-spacing: -0.02em;
     color: var(--text-primary);
     white-space: nowrap;
-  }
-
-  .brass-pip {
-    width: 9px;
-    height: 9px;
-    transform: rotate(45deg);
-    background: var(--accent);
-    flex-shrink: 0;
   }
 
   .brand-sep {
