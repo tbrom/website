@@ -26,7 +26,7 @@ export const showdownSummary = {
     "Scorekeeper and match history for the Riftbound TCG. Tracks 1v1 and 2v2 games on one phone between players, with official alt art and shared playgroups.",
   ctaLabel: "Explore Showdown →",
   href: "/showdown/",
-  liveUrl: "https://showdown-tabletop-app.web.app",
+  liveUrl: "https://showdown.tylorbrom.com",
   liveLabel: "Open App ↗",
 };
 
